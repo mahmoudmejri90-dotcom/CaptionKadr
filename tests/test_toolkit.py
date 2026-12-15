@@ -1,5 +1,6 @@
 import json
 import subprocess
+import sys
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -9,7 +10,7 @@ from PySide6.QtGui import QFontDatabase, QImage
 
 from motiontype import styles
 from motiontype.cues import Cue, parse_srt, parse_words, segment, wrap
-from motiontype.export import Cancelled, export, ffmpeg, subtitle
+from motiontype.export import Cancelled, _native_encoder, export, ffmpeg, subtitle
 from motiontype.render import Renderer, ease, frame_count, pop, shape
 from motiontype.ui import SAMPLE, Editor, application
 
@@ -234,6 +235,32 @@ def pixels(image):
 
 
 class Output(unittest.TestCase):
+    def test_chocolatey_uses_the_encoder_instead_of_a_launcher(self):
+        with TemporaryDirectory() as d, patch.dict("os.environ", ChocolateyInstall=d):
+            root = Path(d).resolve()
+            shim = root / "bin" / "ffmpeg.exe"
+            shim.parent.mkdir()
+            shim.touch()
+            package = root / "lib" / "ffmpeg" / "tools"
+            native = package / "ffmpeg-8.0-essentials_build" / "bin" / "ffmpeg.exe"
+            native.parent.mkdir(parents=True)
+            native.touch()
+            self.assertEqual(_native_encoder(str(shim)), str(shim))
+            native.with_name("ffprobe.exe").touch()
+            self.assertEqual(_native_encoder(str(shim)), str(native))
+            other = str(root / "other" / "ffmpeg.exe")
+            self.assertEqual(_native_encoder(other), other)
+            with patch("os.get_exec_path", return_value=[str(shim.parent)]), patch(
+                "shutil.which", return_value=str(shim)
+            ):
+                if sys.platform == "win32":
+                    self.assertEqual(ffmpeg(), str(native))
+            extra = package / "other"
+            extra.mkdir()
+            for name in ("ffmpeg.exe", "ffprobe.exe"):
+                (extra / name).touch()
+            self.assertEqual(_native_encoder(str(shim)), str(shim))
+
     def test_cancel_keeps_original_and_removes_partial(self):
         for kind in ("mp4", "png"):
             with TemporaryDirectory() as d:
