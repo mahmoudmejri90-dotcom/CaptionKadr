@@ -1,0 +1,22 @@
+{
+  "collection": "Karaoke",
+  "effect": "karaoke",
+  "font": "Calibri",
+  "size": 124,
+  "weight": 800,
+  "words": 5,
+  "y": 62,
+  "travel_x": 0,
+  "travel_y": -14,
+  "duration": 285,
+  "stagger": 0,
+  "color": "#e2dbff",
+  "active": "#fd92b7",
+  "shadow": 4,
+  "outline": 1,
+  "background": "#76efd4",
+  "background_opacity": 0,
+  "padding": 12,
+  "radius": 11,
+  "name": "Moon Song"
+}

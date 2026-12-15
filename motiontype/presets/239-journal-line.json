@@ -1,0 +1,22 @@
+{
+  "collection": "Karaoke",
+  "effect": "viral",
+  "font": "Cambria",
+  "size": 90,
+  "weight": 600,
+  "words": 6,
+  "y": 80,
+  "travel_x": 0,
+  "travel_y": -11,
+  "duration": 320,
+  "stagger": 0,
+  "color": "#f4f8ff",
+  "active": "#8de1ff",
+  "shadow": 4,
+  "outline": 1,
+  "background": "#76efd4",
+  "background_opacity": 0,
+  "padding": 12,
+  "radius": 11,
+  "name": "Journal Line"
+}

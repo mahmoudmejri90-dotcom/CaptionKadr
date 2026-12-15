@@ -1,0 +1,22 @@
+{
+  "collection": "Karaoke",
+  "effect": "underline",
+  "font": "Calibri",
+  "size": 110,
+  "weight": 900,
+  "words": 5,
+  "y": 71,
+  "travel_x": 46,
+  "travel_y": -10,
+  "duration": 383,
+  "stagger": 0,
+  "color": "#f7f2e7",
+  "active": "#f3ff57",
+  "shadow": 4,
+  "outline": 1,
+  "background": "#76efd4",
+  "background_opacity": 0,
+  "padding": 12,
+  "radius": 11,
+  "name": "Highlight Pen"
+}

@@ -1,0 +1,22 @@
+{
+  "collection": "Kinetic",
+  "effect": "pop",
+  "font": "Arial",
+  "size": 123,
+  "weight": 900,
+  "words": 3,
+  "y": 62,
+  "travel_x": 0,
+  "travel_y": -73,
+  "duration": 304,
+  "stagger": 135,
+  "color": "#fff6ce",
+  "active": "#f3a9c0",
+  "shadow": 4,
+  "outline": 1,
+  "background": "#76efd4",
+  "background_opacity": 0,
+  "padding": 12,
+  "radius": 11,
+  "name": "Mic Drop"
+}

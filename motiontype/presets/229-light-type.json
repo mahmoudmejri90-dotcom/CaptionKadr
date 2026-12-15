@@ -1,0 +1,22 @@
+{
+  "collection": "Kinetic",
+  "effect": "cinematic",
+  "font": "Georgia",
+  "size": 106,
+  "weight": 400,
+  "words": 6,
+  "y": 63,
+  "travel_x": 0,
+  "travel_y": 19,
+  "duration": 911,
+  "stagger": 0,
+  "color": "#ffdda3",
+  "active": "#e4766a",
+  "shadow": 4,
+  "outline": 1,
+  "background": "#76efd4",
+  "background_opacity": 0,
+  "padding": 12,
+  "radius": 11,
+  "name": "Light Type"
+}

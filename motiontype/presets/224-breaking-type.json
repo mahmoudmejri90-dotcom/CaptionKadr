@@ -1,0 +1,22 @@
+{
+  "collection": "Kinetic",
+  "effect": "wipe",
+  "font": "Impact",
+  "size": 145,
+  "weight": 900,
+  "words": 4,
+  "y": 56,
+  "travel_x": -81,
+  "travel_y": 0,
+  "duration": 312,
+  "stagger": 0,
+  "color": "#ffdf69",
+  "active": "#ff6969",
+  "shadow": 4,
+  "outline": 1,
+  "background": "#76efd4",
+  "background_opacity": 0,
+  "padding": 12,
+  "radius": 11,
+  "name": "Breaking Type"
+}

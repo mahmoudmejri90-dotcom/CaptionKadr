@@ -1,0 +1,22 @@
+{
+  "collection": "Kinetic",
+  "effect": "wipe",
+  "font": "Arial",
+  "size": 126,
+  "weight": 900,
+  "words": 4,
+  "y": 52,
+  "travel_x": 67,
+  "travel_y": 10,
+  "duration": 481,
+  "stagger": 0,
+  "color": "#f5f7ee",
+  "active": "#6df1b3",
+  "shadow": 4,
+  "outline": 1,
+  "background": "#76efd4",
+  "background_opacity": 0,
+  "padding": 12,
+  "radius": 11,
+  "name": "Bold Reveal"
+}

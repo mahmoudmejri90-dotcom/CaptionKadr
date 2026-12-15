@@ -1,0 +1,22 @@
+{
+  "collection": "Karaoke",
+  "effect": "viral",
+  "font": "Arial",
+  "size": 112,
+  "weight": 800,
+  "words": 4,
+  "y": 68,
+  "travel_x": 0,
+  "travel_y": 32,
+  "duration": 290,
+  "stagger": 0,
+  "color": "#f5f9ff",
+  "active": "#86fbd5",
+  "shadow": 4,
+  "outline": 1,
+  "background": "#76efd4",
+  "background_opacity": 0,
+  "padding": 12,
+  "radius": 11,
+  "name": "Fresh Cut"
+}

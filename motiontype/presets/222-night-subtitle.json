@@ -1,0 +1,22 @@
+{
+  "collection": "Karaoke",
+  "effect": "box",
+  "font": "Calibri",
+  "size": 92,
+  "weight": 700,
+  "words": 7,
+  "y": 79,
+  "travel_x": 0,
+  "travel_y": 9,
+  "duration": 144,
+  "stagger": 0,
+  "color": "#e8e9f8",
+  "active": "#171223",
+  "shadow": 4,
+  "outline": 1,
+  "background": "#f9d976",
+  "background_opacity": 97,
+  "padding": 12,
+  "radius": 11,
+  "name": "Night Subtitle"
+}

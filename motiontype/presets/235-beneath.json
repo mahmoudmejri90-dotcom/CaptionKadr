@@ -1,0 +1,22 @@
+{
+  "collection": "Karaoke",
+  "effect": "underline",
+  "font": "Georgia",
+  "size": 106,
+  "weight": 600,
+  "words": 5,
+  "y": 77,
+  "travel_x": -40,
+  "travel_y": 0,
+  "duration": 517,
+  "stagger": 0,
+  "color": "#fdebb3",
+  "active": "#fca690",
+  "shadow": 4,
+  "outline": 1,
+  "background": "#76efd4",
+  "background_opacity": 0,
+  "padding": 12,
+  "radius": 11,
+  "name": "Beneath"
+}

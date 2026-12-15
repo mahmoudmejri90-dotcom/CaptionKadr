@@ -1,0 +1,22 @@
+{
+  "collection": "Kinetic",
+  "effect": "kinetic",
+  "font": "Verdana",
+  "size": 107,
+  "weight": 800,
+  "words": 5,
+  "y": 55,
+  "travel_x": 86,
+  "travel_y": 10,
+  "duration": 378,
+  "stagger": 96,
+  "color": "#87e8ff",
+  "active": "#ff513e",
+  "shadow": 4,
+  "outline": 1,
+  "background": "#76efd4",
+  "background_opacity": 0,
+  "padding": 12,
+  "radius": 11,
+  "name": "Static Rush"
+}

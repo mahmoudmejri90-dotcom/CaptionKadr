@@ -1,0 +1,22 @@
+{
+  "collection": "Kinetic",
+  "effect": "pop",
+  "font": "Verdana",
+  "size": 105,
+  "weight": 900,
+  "words": 4,
+  "y": 71,
+  "travel_x": 7,
+  "travel_y": 44,
+  "duration": 359,
+  "stagger": 114,
+  "color": "#fffcce",
+  "active": "#ffea62",
+  "shadow": 4,
+  "outline": 1,
+  "background": "#76efd4",
+  "background_opacity": 0,
+  "padding": 12,
+  "radius": 11,
+  "name": "Summer Slang"
+}

@@ -1,0 +1,22 @@
+{
+  "collection": "Karaoke",
+  "effect": "pulse",
+  "font": "Impact",
+  "size": 118,
+  "weight": 800,
+  "words": 4,
+  "y": 67,
+  "travel_x": 0,
+  "travel_y": 28,
+  "duration": 285,
+  "stagger": 0,
+  "color": "#88ffbc",
+  "active": "#ffe393",
+  "shadow": 4,
+  "outline": 1,
+  "background": "#76efd4",
+  "background_opacity": 0,
+  "padding": 12,
+  "radius": 11,
+  "name": "Bouncy Lyrics"
+}

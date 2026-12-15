@@ -1,0 +1,22 @@
+{
+  "collection": "Karaoke",
+  "effect": "wave",
+  "font": "Georgia",
+  "size": 92,
+  "weight": 700,
+  "words": 6,
+  "y": 70,
+  "travel_x": 0,
+  "travel_y": -16,
+  "duration": 333,
+  "stagger": 77,
+  "color": "#ffadcf",
+  "active": "#ffdda3",
+  "shadow": 4,
+  "outline": 1,
+  "background": "#76efd4",
+  "background_opacity": 0,
+  "padding": 12,
+  "radius": 11,
+  "name": "Velvet Caption"
+}

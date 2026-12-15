@@ -1,0 +1,22 @@
+{
+  "collection": "Karaoke",
+  "effect": "karaoke",
+  "font": "Cambria",
+  "size": 119,
+  "weight": 800,
+  "words": 5,
+  "y": 67,
+  "travel_x": 4,
+  "travel_y": 18,
+  "duration": 270,
+  "stagger": 0,
+  "color": "#f5edde",
+  "active": "#7af5e5",
+  "shadow": 4,
+  "outline": 1,
+  "background": "#76efd4",
+  "background_opacity": 0,
+  "padding": 12,
+  "radius": 11,
+  "name": "Flow State"
+}

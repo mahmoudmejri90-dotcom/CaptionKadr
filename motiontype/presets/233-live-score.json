@@ -1,0 +1,22 @@
+{
+  "collection": "Karaoke",
+  "effect": "box",
+  "font": "Verdana",
+  "size": 94,
+  "weight": 800,
+  "words": 6,
+  "y": 65,
+  "travel_x": -14,
+  "travel_y": 0,
+  "duration": 212,
+  "stagger": 0,
+  "color": "#fafae9",
+  "active": "#100f1a",
+  "shadow": 4,
+  "outline": 1,
+  "background": "#76efd4",
+  "background_opacity": 97,
+  "padding": 12,
+  "radius": 11,
+  "name": "Live Score"
+}

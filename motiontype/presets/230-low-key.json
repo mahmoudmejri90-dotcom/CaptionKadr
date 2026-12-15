@@ -1,0 +1,22 @@
+{
+  "collection": "Kinetic",
+  "effect": "reveal",
+  "font": "Consolas",
+  "size": 86,
+  "weight": 700,
+  "words": 6,
+  "y": 82,
+  "travel_x": 9,
+  "travel_y": 44,
+  "duration": 480,
+  "stagger": 77,
+  "color": "#d1ffc9",
+  "active": "#8dcfff",
+  "shadow": 4,
+  "outline": 1,
+  "background": "#76efd4",
+  "background_opacity": 0,
+  "padding": 12,
+  "radius": 11,
+  "name": "Low Key"
+}

@@ -1,0 +1,22 @@
+{
+  "collection": "Kinetic",
+  "effect": "kinetic",
+  "font": "Impact",
+  "size": 141,
+  "weight": 900,
+  "words": 3,
+  "y": 59,
+  "travel_x": -94,
+  "travel_y": 88,
+  "duration": 309,
+  "stagger": 70,
+  "color": "#91fbe0",
+  "active": "#ff8431",
+  "shadow": 4,
+  "outline": 1,
+  "background": "#76efd4",
+  "background_opacity": 0,
+  "padding": 12,
+  "radius": 11,
+  "name": "Bold Step"
+}

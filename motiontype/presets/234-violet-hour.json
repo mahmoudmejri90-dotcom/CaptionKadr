@@ -1,0 +1,22 @@
+{
+  "collection": "Kinetic",
+  "effect": "reveal",
+  "font": "Arial",
+  "size": 99,
+  "weight": 900,
+  "words": 4,
+  "y": 56,
+  "travel_x": -42,
+  "travel_y": 32,
+  "duration": 391,
+  "stagger": 81,
+  "color": "#b6a1ff",
+  "active": "#fde4ff",
+  "shadow": 4,
+  "outline": 1,
+  "background": "#76efd4",
+  "background_opacity": 0,
+  "padding": 12,
+  "radius": 11,
+  "name": "Violet Hour"
+}
