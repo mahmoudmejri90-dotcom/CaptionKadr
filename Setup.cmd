@@ -15,7 +15,10 @@ if errorlevel 1 goto fail
 :install
 ".venv\Scripts\python.exe" -c "import struct,sys; sys.exit(not (struct.calcsize('P')==8 and (3,11) <= sys.version_info < (3,15)))"
 if errorlevel 1 goto fail
-".venv\Scripts\python.exe" -m pip install --only-binary=:all: -r requirements.txt
+rem Qt includes long nested asset names. Use the extended path for pip writes on local drives.
+set "CK_PREFIX=%~dp0.venv"
+if "%CK_PREFIX:~1,1%"==":" set "CK_PREFIX=\\?\%~dp0.venv"
+".venv\Scripts\python.exe" -m pip install --prefix "%CK_PREFIX%" --only-binary=:all: -r requirements.txt
 if errorlevel 1 goto fail
 ".venv\Scripts\python.exe" -c "from PySide6.QtWidgets import QApplication; from PySide6.QtMultimedia import QMediaPlayer"
 if errorlevel 1 goto fail

@@ -4,6 +4,7 @@
 
 - On Windows, control FFmpeg directly when Chocolatey supplies the launcher and one matching FFmpeg and ffprobe pair
 - Release media and temporary output files when stopping a preview or cancelling an export
+- Install Qt assets from deeply nested Windows folders without changing system settings
 - Keep the 11.15 interface, project format and existing editor preferences
 
 ## 11.15 · 2026-12-14
