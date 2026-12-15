@@ -1,6 +1,6 @@
 # Prise en main
 
-Sous Windows, installez Python 3.13 64 bits avec pip, extrayez toute l’archive puis lancez **Setup.cmd** une fois avec une connexion Internet. Ouvrez ensuite **Launch.cmd**. Pour les médias, ajoutez FFmpeg et ffprobe au PATH
+Sous Windows 10 ou 11 64 bits, téléchargez [CaptionKadr-Setup.exe](https://github.com/mahmoudmejri90-dotcom/CaptionKadr/releases/latest/download/CaptionKadr-Setup.exe), gardez **Balanced** puis cliquez sur **Install CaptionKadr**. La connexion Internet est nécessaire pendant l’installation. Le programme installe Python, Qt, FFmpeg et la transcription locale. Cliquez sur **Open CaptionKadr**, puis sur **Exemples** pour essayer le montage. Prévoyez 2,7 Go libres et environ 616 Mo de téléchargement
 
 ## Choisir un projet
 
@@ -61,7 +61,7 @@ Ouvrez **Launch.cmd** depuis le dossier extrait
 - Ouvrez **Synchro auto** avec Ctrl+Maj+W, choisissez **Transcrire**, indiquez la langue parlée et cliquez sur **Analyser**. Précisez la langue pour les extraits courts et les accents régionaux. Les modèles en `.en` sont réservés à l’anglais
 - Dans [la liste des mots](transcribe.png), double-cliquez sur un temps pour écouter ou sur un mot pour le corriger. **Vérifier** passe au prochain mot incertain. Copiez le texte ou enregistrez un TXT ou un JSON horodaté. La transcription automatique omet les points en fin de phrase
 - Si le texte est déjà saisi, choisissez **Synchroniser le texte** pour conserver les mots et les styles. Contrôlez les intervalles estimés et les mots signalés. **Appliquer** remplace les sous-titres. Ctrl+Z annule cette opération et Ctrl+W permet d’affiner les temps
-- Exécutez **Setup Speech.cmd** puis choisissez un [modèle Whisper local](../README.md#transcribe-local-speech) au format CTranslate2
+- Avec **Balanced** ou **Lightweight**, le modèle est déjà installé. Pour une installation depuis le code source, exécutez **Setup Speech.cmd** puis choisissez un [modèle Whisper local](../README.md#transcribe-local-speech) au format CTranslate2
 
 ## Assembler des plans
 
