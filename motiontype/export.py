@@ -128,13 +128,37 @@ Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
     return result
 
 
+def _native_encoder(exe):
+    """Control the encoder itself when PATH points to a Chocolatey launcher."""
+    root = os.environ.get("ChocolateyInstall")
+    if not root or not Path(root).is_absolute():
+        return exe
+    root = Path(root).resolve()
+    if Path(exe).resolve() != root / "bin" / "ffmpeg.exe":
+        return exe
+    # Killing the launcher leaves its child holding source and output files.
+    # Only use a complete pair inside this installation's ffmpeg package.
+    tools = (root / "lib" / "ffmpeg" / "tools").resolve()
+    if not tools.is_relative_to(root) or not tools.is_dir():
+        return exe
+    pairs = []
+    for encoder in tools.rglob("ffmpeg.exe"):
+        probe = encoder.with_name("ffprobe.exe")
+        if all(
+            p.is_file() and p.resolve().is_relative_to(tools)
+            for p in (encoder, probe)
+        ):
+            pairs.append(encoder)
+    return str(pairs[0]) if len(pairs) == 1 else exe
+
+
 def ffmpeg():
     # Avoid the implicit Windows current-directory search.
     for folder in os.get_exec_path():
         if os.path.isabs(folder):
             exe = shutil.which("ffmpeg", path=folder)
             if exe and Path(exe).resolve().parent == Path(folder).resolve():
-                return exe
+                return _native_encoder(exe) if os.name == "nt" else exe
     raise RuntimeError(
         f"Install FFmpeg on PATH, restart {APP_NAME} or choose PNG sequence."
     )

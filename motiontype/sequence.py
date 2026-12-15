@@ -228,8 +228,9 @@ def inspect_clip(path):
         ):
             raise ValueError("Unsupported photo or over 40 MP")
         return Clip(uid, "photo", LIMIT, 0, 3000, False, path)
-    probe = Path(ffmpeg()).with_name(
-        "ffprobe.exe" if Path(ffmpeg()).suffix == ".exe" else "ffprobe"
+    encoder = Path(ffmpeg())
+    probe = encoder.with_name(
+        "ffprobe.exe" if encoder.suffix.lower() == ".exe" else "ffprobe"
     )
     try:
         raw = subprocess.run(
