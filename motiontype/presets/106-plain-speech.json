@@ -1,0 +1,23 @@
+{
+  "name": "Plain Speech",
+  "collection": "Editorial",
+  "effect": "cinematic",
+  "font": "Segoe UI",
+  "size": 81,
+  "weight": 600,
+  "y": 79,
+  "travel_x": 0,
+  "travel_y": 10,
+  "spin": 0,
+  "duration": 195,
+  "stagger": 0,
+  "ease": "Linear",
+  "color": "#ffffff",
+  "active": "#ffe275",
+  "exit": 94,
+  "shadow": 0,
+  "background": "#07090b",
+  "background_opacity": 82,
+  "radius": 8,
+  "padding": 18
+}

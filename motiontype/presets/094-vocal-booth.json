@@ -1,0 +1,20 @@
+{
+  "name": "Vocal Booth",
+  "collection": "Karaoke",
+  "effect": "underline",
+  "font": "Arial",
+  "size": 95,
+  "weight": 900,
+  "y": 71,
+  "travel_x": 0,
+  "travel_y": 0,
+  "spin": -4,
+  "duration": 300,
+  "stagger": 0,
+  "ease": "Back Out",
+  "color": "#fffcf8",
+  "active": "#ff8550",
+  "exit": 144,
+  "shadow": 0,
+  "outline": 2
+}

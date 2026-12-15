@@ -1,0 +1,21 @@
+{
+  "name": "Club Neon",
+  "collection": "Karaoke",
+  "effect": "underline",
+  "font": "Arial",
+  "size": 110,
+  "weight": 900,
+  "y": 59,
+  "travel_x": -58,
+  "travel_y": 11,
+  "spin": 3,
+  "duration": 332,
+  "stagger": 0,
+  "ease": "Ease Out",
+  "color": "#c9c4f4",
+  "active": "#ff88ce",
+  "exit": 159,
+  "shadow": 0,
+  "outline": 1,
+  "glow": 4
+}

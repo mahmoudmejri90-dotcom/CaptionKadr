@@ -1,0 +1,23 @@
+{
+  "name": "Charcoal",
+  "collection": "Editorial",
+  "effect": "cinematic",
+  "font": "Georgia",
+  "size": 79,
+  "weight": 700,
+  "y": 74,
+  "travel_x": 7,
+  "travel_y": 23,
+  "spin": 0,
+  "duration": 451,
+  "stagger": 0,
+  "ease": "Ease Out",
+  "color": "#242830",
+  "active": "#2a5792",
+  "exit": 216,
+  "shadow": 0,
+  "background": "#f6f8fb",
+  "background_opacity": 100,
+  "radius": 6,
+  "padding": 24
+}

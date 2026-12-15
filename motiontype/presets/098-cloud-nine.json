@@ -1,0 +1,23 @@
+{
+  "name": "Cloud Nine",
+  "collection": "Karaoke",
+  "effect": "karaoke",
+  "font": "Segoe UI",
+  "size": 102,
+  "weight": 700,
+  "y": 69,
+  "travel_x": 0,
+  "travel_y": -45,
+  "spin": 0,
+  "duration": 436,
+  "stagger": 0,
+  "ease": "Ease In Out",
+  "color": "#305180",
+  "active": "#1284bf",
+  "exit": 209,
+  "shadow": 0,
+  "background": "#ebf6ff",
+  "background_opacity": 100,
+  "padding": 25,
+  "radius": 36
+}

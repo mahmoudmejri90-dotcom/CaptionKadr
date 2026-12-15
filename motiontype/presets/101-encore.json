@@ -1,0 +1,20 @@
+{
+  "name": "Encore",
+  "collection": "Karaoke",
+  "effect": "wave",
+  "font": "Georgia",
+  "size": 98,
+  "weight": 700,
+  "y": 65,
+  "travel_x": 14,
+  "travel_y": 9,
+  "spin": -3,
+  "duration": 374,
+  "stagger": 85,
+  "ease": "Ease Out",
+  "color": "#fffbe1",
+  "active": "#ffc037",
+  "exit": 180,
+  "shadow": 4,
+  "intensity": 83
+}

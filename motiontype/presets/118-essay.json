@@ -1,0 +1,19 @@
+{
+  "name": "Essay",
+  "collection": "Editorial",
+  "effect": "reveal",
+  "font": "Palatino Linotype",
+  "size": 97,
+  "weight": 400,
+  "y": 66,
+  "travel_x": 0,
+  "travel_y": 31,
+  "spin": 0,
+  "duration": 496,
+  "stagger": 93,
+  "ease": "Ease In Out",
+  "color": "#fdebd7",
+  "active": "#e59a78",
+  "exit": 238,
+  "shadow": 2
+}

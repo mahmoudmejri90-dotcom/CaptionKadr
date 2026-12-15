@@ -1,0 +1,19 @@
+{
+  "name": "Slow Dance",
+  "collection": "Karaoke",
+  "effect": "karaoke",
+  "font": "Palatino Linotype",
+  "size": 104,
+  "weight": 700,
+  "y": 60,
+  "travel_x": 0,
+  "travel_y": 39,
+  "spin": 0,
+  "duration": 776,
+  "stagger": 0,
+  "ease": "Ease In Out",
+  "color": "#e3dce5",
+  "active": "#fca1bd",
+  "exit": 372,
+  "shadow": 3
+}

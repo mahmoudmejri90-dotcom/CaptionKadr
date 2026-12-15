@@ -1,0 +1,22 @@
+{
+  "name": "Neon Lyric",
+  "collection": "Karaoke",
+  "effect": "karaoke",
+  "font": "Impact",
+  "size": 122,
+  "weight": 700,
+  "y": 62,
+  "travel_x": 0,
+  "travel_y": -32,
+  "spin": 0,
+  "duration": 365,
+  "stagger": 0,
+  "ease": "Back Out",
+  "color": "#b7a7e9",
+  "active": "#5df4eb",
+  "exit": 175,
+  "shadow": 0,
+  "outline": 2,
+  "outline_color": "#201143",
+  "glow": 3
+}

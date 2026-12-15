@@ -1,0 +1,19 @@
+{
+  "name": "Rose Line",
+  "collection": "Karaoke",
+  "effect": "underline",
+  "font": "Times New Roman",
+  "size": 116,
+  "weight": 700,
+  "y": 66,
+  "travel_x": 0,
+  "travel_y": 32,
+  "spin": 0,
+  "duration": 476,
+  "stagger": 0,
+  "ease": "Ease Out",
+  "color": "#f7eede",
+  "active": "#ffb3b4",
+  "exit": 228,
+  "shadow": 2
+}
