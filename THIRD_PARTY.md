@@ -10,4 +10,13 @@ Mahmoud Mejri licenses the original CaptionKadr code and included examples under
 - CaptionKadr loads installed fonts. No font files are shipped. Verify the terms of fonts used in your own productions
 - DaVinci Resolve is a product of Blackmagic Design. This is an independent tool
 
-The repository is source-only. Before distributing a binary, inventory its actual DLLs and plugins, include every applicable license and attribution, and arrange access to matching corresponding sources as required by their licenses. The local test build is for private evaluation
+## Windows online installer
+
+The setup executable contains the CaptionKadr installer and application source, icon, examples and notices. External components are fetched directly from their upstream distribution sites at install time, checked against [setup.lock](setup.lock) and installed locally for this Windows user
+
+- [Python 3.13.17](https://www.nuget.org/packages/python/3.13.17) from the Python Software Foundation via NuGet, with LICENSE.txt under runtime
+- Qt for Python packages and optional speech dependencies from PyPI, with their package metadata in runtime/Lib/site-packages
+- [FFmpeg 9.1 Essentials](https://github.com/GyanD/codexffmpeg/releases/tag/9.1) with FFprobe from Gyan, including its LICENSE under media
+- Optional [Whisper Base](https://huggingface.co/Systran/faster-whisper-base) or [Whisper Tiny](https://huggingface.co/Systran/faster-whisper-tiny) CTranslate2 model from Systran on Hugging Face
+
+Review the applicable terms, notices and corresponding source requirements before redistributing an installed directory or creating a bundled distribution

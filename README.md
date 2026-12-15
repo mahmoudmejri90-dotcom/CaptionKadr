@@ -4,7 +4,7 @@
 
 CaptionKadr is an open-source caption editor for Windows. Move a word against the waveform, give each line its own style and bring the result into your edit as **editable subtitles** or **animated text with transparency**
 
-**[Download CaptionKadr 11.15 for Windows · Source ZIP](https://github.com/mahmoudmejri90-dotcom/CaptionKadr/releases/latest/download/CaptionKadr-11.15-Windows-Source.zip)**  ·  [Setup](#run-on-windows)  ·  [Français](docs/QUICKSTART_FR.md)  ·  [العربية](docs/QUICKSTART_AR.md)
+**[Download CaptionKadr Setup for Windows x64](https://github.com/mahmoudmejri90-dotcom/CaptionKadr/releases/latest/download/CaptionKadr-Setup.exe)**  ·  **[Source ZIP](https://github.com/mahmoudmejri90-dotcom/CaptionKadr/releases/latest/download/CaptionKadr-11.15-Windows-Source.zip)**  ·  [Setup](#run-on-windows)  ·  [Français](docs/QUICKSTART_FR.md)  ·  [العربية](docs/QUICKSTART_AR.md)
 
 [![CaptionKadr showing a caption over a trophy, with the waveform and media tracks below](docs/film.jpg)](https://github.com/mahmoudmejri90-dotcom/CaptionKadr/releases/latest)
 
@@ -12,11 +12,21 @@ CaptionKadr is an open-source caption editor for Windows. Move a word against th
 
 ## Run on Windows
 
-1. Install [Python for Windows](https://www.python.org/downloads/windows/) with pip and the Python launcher. Use 64-bit Python 3.13 or another supported version from 3.11 through 3.14
-2. Extract the **entire ZIP** to a writable folder. Run **Setup.cmd** once with internet access to install the pinned Qt dependencies in a local virtual environment
-3. Run **Launch.cmd**, choose **New project**, then open **Project → Examples** and press **Ctrl+Enter** to preview the captions
+1. Download **[CaptionKadr-Setup.exe](https://github.com/mahmoudmejri90-dotcom/CaptionKadr/releases/latest/download/CaptionKadr-Setup.exe)** on Windows 10 or 11 x64. Keep your internet connection on during setup
+2. Leave **Balanced** selected and click **Install CaptionKadr**. Setup gets a private Python runtime, Qt, FFmpeg, FFprobe and the local speech engine with multilingual Whisper Base. No terminal commands, API keys or system PATH changes are needed
+3. Click **Open CaptionKadr**. Choose **Examples** for a new editable practice project or start with **New project**. Press **Ctrl+Enter** to play, **Ctrl+P** to explore looks and **Ctrl+E** to export
 
-You can edit and export SRT, VTT, ASS and PNG offline after setup. For video, audio and MOV export, install [FFmpeg](https://ffmpeg.org/download.html) with **ffprobe** on PATH. [Local speech recognition](#transcribe-local-speech) needs a separate runtime and model. Translation is optional
+| Setup choice | Download | Best for |
+| --- | ---: | --- |
+| Balanced · Base | ~616 MB | Everyday offline transcription |
+| Lightweight · Tiny | ~546 MB | Faster CPU transcription with reduced accuracy |
+| Editor only | ~375 MB | Editing and exporting without speech recognition |
+
+Allow 2.7 GB of free space. Setup adds a Start menu shortcut and offers a desktop shortcut. Choose another profile by running Setup again. Each profile uses its own folder. After setup, editing and rendering work offline. Translation is optional
+
+**Verification** — The installer is unsigned. Windows may show an unknown publisher warning. Compare the SHA-256 digest with `SHA256SUMS.txt` on the [release page](https://github.com/mahmoudmejri90-dotcom/CaptionKadr/releases/latest). The installer verifies every component against [setup.lock](setup.lock) before use. Retry reuses verified downloads
+
+**Remove** — Close the editor, remove the shortcuts created by Setup and delete only the installed version folder under `%LOCALAPPDATA%\Programs\CaptionKadr`. Keep `%LOCALAPPDATA%\MOTIONTYPE` for projects and recovery data. For manual installation, see [From source](#start-editing)
 
 | Try this | How |
 | --- | --- |
@@ -118,7 +128,7 @@ Hold and drag numeric fields left or right for live adjustment. Shift slows the 
 3. Choose **Analyze**. After analysis, double-click a time to listen or a word to edit it. **Review** jumps to uncertain words. Use the search field, copy the text, or save UTF-8 TXT or word JSON. **Words** changes the maximum words per cue when transcribing. Automatic text omits sentence-ending dots and keeps question and exclamation marks
 4. **Apply** replaces the caption track. **Ctrl+Z** undoes the change. The editor marks these timings **Auto**. Try a Karaoke or Pulse look and refine the word boundaries with **Ctrl+W**
 
-This is offline file transcription. It uses [faster-whisper](https://github.com/SYSTRAN/faster-whisper) with local CTranslate2 weights and CPU inference. No microphone recording or API key is needed. Run **Setup.cmd** and **Setup Speech.cmd** from the source directory on a supported Python installation with compatible wheels. Use **…** in Auto sync to choose a trusted local CTranslate2 Whisper folder containing `model.bin`, `tokenizer.json` and `config.json`. The app also looks in the user’s Hugging Face cache, `~/.cache/motiontype/<model>` directory. Install the speech runtime and weights separately. The editor never downloads a model. For non-English speech avoid models ending in `.en`
+This is offline file transcription. It uses [faster-whisper](https://github.com/SYSTRAN/faster-whisper) with local CTranslate2 weights and CPU inference. No microphone recording or API key is needed. Balanced and Lightweight already include a local model. **For source installs only**, run **Setup.cmd** and **Setup Speech.cmd** from the source directory on a supported Python installation with compatible wheels. Use **…** in Auto sync to choose a trusted local CTranslate2 Whisper folder containing `model.bin`, `tokenizer.json` and `config.json`. The app also looks in the user’s Hugging Face cache, `~/.cache/motiontype/<model>` directory. In a source installation the editor only reads local weights. For non-English speech avoid models ending in `.en`
 
 The language percentage estimates which language was detected. It does not score transcription accuracy. An alert appears on clips shorter than ten seconds or with low language confidence. For a known language select it directly and run again. On unchanged media, the dialog remembers the last successful settings during the session. For script sync, similar words provide timing anchors. The editor estimates gaps and flags them for review. It declines scripts with too few matches. Review names, dialects, overlapping speech, music and pauses before rendering. Long recordings need additional processing time, working memory and temporary storage
 
@@ -144,13 +154,13 @@ Open [the sample word timings](examples/words.json) in a new project. Press **Ct
 
 ## Explore looks and depth
 
-**Ctrl+P** opens the [animated gallery](docs/gallery.png). Search by name, font, effect or material. Filter by collection, save favorites with the star and compare the current and proposed motion against the same paused frame. **Keep position** preserves placement, margins and alignment. Track settings affect cues that have no individual style. The 3,340 presets use 16 motion modes across Original, 3D, Cinema, Kinetic, Social, Karaoke and Editorial
+**Ctrl+P** opens the [animated gallery](docs/gallery.png). Search by name, font, effect or material. Try `3D, Chrome`, `documentaire` or `موجة`. Search accepts Arabic and French terms with or without diacritics. Filter by collection, save favorites with the star and compare the current and proposed motion against the same paused frame. **Keep position** preserves placement, margins and alignment. Track settings affect cues that have no individual style. The 3,340 presets use 16 motion modes across Original, 3D, Cinema, Kinetic, Social, Karaoke and Editorial
 
 Try **Titanium**, **Amber Alloy** or **Mint Sweep**. In the **3D** tab, positive Z moves the letters toward the viewer. Tilt them around X and Y to reveal the sides. Set depth, bevel, side color and one of ten materials including Prism, Velvet, Ice, Opal, Enamel and Foil. Explore Orbit and Shine with Chroma Flow or First Place. The lower Motion controls add Z travel and angular movement. Reset in this tab clears the 3D settings only. Rendering uses perspective projection of stacked glyph outlines and stylized lighting. The app exports pixels and alpha. There is no mesh or scene interchange. Playback uses a reduced resolution and fewer side samples. Pause for the full render
 
 ## Saving and recovery
 
-Use **Ctrl+Shift+S** to name a `.motiontype` project with embedded captions and styles. The editor writes changes every 30 seconds and saves on normal close or switching projects. A short delay after edits creates a separate local recovery snapshot. After an interruption, choose the recovered session in the library. If you choose a different project, the app preserves any unsaved recovery state in a separate local draft. Unsaved changes made immediately before a crash can still be lost
+Use **Ctrl+Shift+S** to name a `.motiontype` project with embedded captions and styles. The editor writes changes every 30 seconds and saves on normal close or switching projects. A separate local recovery snapshot is scheduled about one second after the first pending edit, including during continuous typing. After an interruption, choose the recovered session in the library. If you choose a different project, the app preserves any unsaved recovery state in a separate local draft. Unsaved changes made immediately before a crash can still be lost
 
 **Project → Recent projects** keeps 12 shortcuts. Open **Project library** for the full list. **Project → Open folder** opens the automatic drafts directory under `%LOCALAPPDATA%\MOTIONTYPE\Projects`. Use **Save as** to work on a copy before importing another track. Projects opened by name are autosaved in place. If a file changes on disk, save a new copy. Undo history and backgrounds selected with the photo icon last for the session. Clip order and trims travel in the project. Paths stay in local preferences. Open Clips and choose Replace for each missing file on a new PC. Use × to detach the sequence
 
@@ -218,6 +228,6 @@ py -3 -m venv .venv
 .venv\Scripts\python -m unittest discover -s tests -v
 ```
 
-Tests require FFmpeg and ffprobe. Build.cmd makes a local one-folder PyInstaller build after setup. Review [third-party obligations](THIRD_PARTY.md) before redistribution
+Build the online installer with `py -3 build_setup.py` on x64 Windows using the .NET Framework compiler. Start from a clean source tree. It embeds this editor's source, examples, icon, dependency lock and notices. The installer fetches external components during setup. Tests require FFmpeg and ffprobe. Build.cmd makes a local one-folder PyInstaller build after setup. Review [third-party obligations](THIRD_PARTY.md) before redistribution
 
 [Contributing](CONTRIBUTING.md) · [Roadmap](ROADMAP.md) · [Security](SECURITY.md) · [MIT license](LICENSE)

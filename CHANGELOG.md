@@ -1,5 +1,12 @@
 # Changes
 
+## 11.15.2 · 2026-12-15
+
+- Install the editor, media tools and optional local speech recognition with one Windows x64 setup program
+- Open an editable practice project directly from the library and follow the first-use shortcut guide
+- Find looks by translated terms, accents and multiword searches across both preset views
+- Reduce overview rendering time on long timelines and keep recovery snapshots running during continuous typing
+
 ## 11.15.1 · 2026-12-15
 
 - On Windows, control FFmpeg directly when Chocolatey supplies the launcher and one matching FFmpeg and ffprobe pair
