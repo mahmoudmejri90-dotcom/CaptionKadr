@@ -254,10 +254,12 @@ class Studio(unittest.TestCase):
         e.stop()
         self.assertLess(abs(e.timeline.ms - e.media.last_video_ms), 100)
         e.seek(38)
+        self.assertTrue(e.media.seek_timer.isActive())
         e.commit()
         path = e.library.path
         self.assertNotIn(b"source.mp4", path.read_bytes())
         e.new_cut()
+        self.assertFalse(e.media.seek_timer.isActive())
         e.load_path(path)
         self.assertTrue(until(lambda: e.media.ready and e.frame == 38))
         self.assertEqual(e.media.path, src)
@@ -361,6 +363,28 @@ class Studio(unittest.TestCase):
         self.assertTrue(until(lambda: e.frame > f))
         e.stop()
 
+    def test_muted_preview_can_restore_audio_and_reopen(self):
+        e = self.e
+        src = self.fixture()
+        e.load_path(src)
+        self.assertTrue(until(lambda: e.media.picture and e.media.has_audio))
+        self.assertIsNone(e.media.player.audioOutput())
+        e.media.mute(False)
+        output = e.media.player.audioOutput()
+        self.assertIsNotNone(output)
+        self.assertFalse(output.isMuted())
+        output.setVolume(0)
+        e.play()
+        self.assertTrue(until(lambda: e.frame >= 4))
+        e.stop()
+        e.media.mute(True)
+        self.assertTrue(output.isMuted())
+        e.seek(36)
+        e.new_cut()
+        e.load_path(src)
+        self.assertTrue(until(lambda: e.media.picture and e.media.has_audio))
+        self.assertIsNone(e.media.player.audioOutput())
+
     def test_audio_only(self):
         e = self.e
         src = self.fixture("voice.wav")
@@ -369,6 +393,10 @@ class Studio(unittest.TestCase):
         self.assertTrue(e.media.has_audio)
         self.assertFalse(e.media.video)
         self.assertIsNone(e.monitor.video)
+        e.seek(0)
+        e.play()
+        self.assertTrue(until(lambda: e.frame >= 4))
+        e.stop()
         e.detach_media()
 
     def test_composite_has_audio_full_length_and_original_safe(self):
