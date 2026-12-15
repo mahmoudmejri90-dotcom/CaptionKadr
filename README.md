@@ -4,11 +4,11 @@
 
 CaptionKadr is an open-source caption editor for Windows. Move a word against the waveform, give each line its own style and bring the result into your edit as **editable subtitles** or **animated text with transparency**
 
-**[Download CaptionKadr 11.15 for Windows · Source ZIP](https://github.com/mahmoudmejri90-dotcom/CaptionKadr/releases/download/v11.15/CaptionKadr-11.15-Windows-Source.zip)**  ·  [Setup](#run-on-windows)  ·  [Français](docs/QUICKSTART_FR.md)  ·  [العربية](docs/QUICKSTART_AR.md)
+**[Download CaptionKadr 11.15 for Windows · Source ZIP](https://github.com/mahmoudmejri90-dotcom/CaptionKadr/releases/latest/download/CaptionKadr-11.15-Windows-Source.zip)**  ·  [Setup](#run-on-windows)  ·  [Français](docs/QUICKSTART_FR.md)  ·  [العربية](docs/QUICKSTART_AR.md)
 
-[![CaptionKadr showing a caption over a trophy, with the waveform and media tracks below](docs/film.jpg)](https://github.com/mahmoudmejri90-dotcom/CaptionKadr/releases/tag/v11.15)
+[![CaptionKadr showing a caption over a trophy, with the waveform and media tracks below](docs/film.jpg)](https://github.com/mahmoudmejri90-dotcom/CaptionKadr/releases/latest)
 
-**[Watch the 55-second film](https://github.com/mahmoudmejri90-dotcom/CaptionKadr/releases/tag/v11.15)**  ·  [Full HD MP4](https://github.com/mahmoudmejri90-dotcom/CaptionKadr/releases/download/v11.15/CaptionKadr-Be-the-Winner.mp4)  ·  [Subtitles and export sample](https://github.com/mahmoudmejri90-dotcom/CaptionKadr/releases/tag/v11.15)  ·  [Film credits](docs/Film-Credits.md)
+**[Watch the 55-second film](https://github.com/mahmoudmejri90-dotcom/CaptionKadr/releases/latest)**  ·  [Full HD MP4](https://github.com/mahmoudmejri90-dotcom/CaptionKadr/releases/latest/download/CaptionKadr-Be-the-Winner.mp4)  ·  [Subtitles and export sample](https://github.com/mahmoudmejri90-dotcom/CaptionKadr/releases/latest/download/CaptionKadr-Export-Sample.zip)  ·  [Film credits](docs/Film-Credits.md)
 
 ## Run on Windows
 

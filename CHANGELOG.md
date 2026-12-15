@@ -1,5 +1,11 @@
 # Changes
 
+## 11.15.1 · 2026-12-15
+
+- On Windows, control FFmpeg directly when Chocolatey supplies the launcher and one matching FFmpeg and ffprobe pair
+- Release media and temporary output files when stopping a preview or cancelling an export
+- Keep the 11.15 interface, project format and existing editor preferences
+
 ## 11.15 · 2026-12-14
 
 - Open the project library before loading media. Search saved projects, resume edits, add folders or create an empty project in a named folder
