@@ -1,0 +1,20 @@
+{
+  "name": "After Rain",
+  "collection": "Cinema",
+  "effect": "wipe",
+  "font": "Segoe UI",
+  "size": 86,
+  "weight": 300,
+  "y": 60,
+  "travel_x": 0,
+  "travel_y": 36,
+  "spin": 0,
+  "duration": 790,
+  "stagger": 0,
+  "ease": "Linear",
+  "color": "#d3fcff",
+  "active": "#ffffff",
+  "exit": 379,
+  "shadow": 0,
+  "glow": 3
+}

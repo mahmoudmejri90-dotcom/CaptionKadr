@@ -1,0 +1,11 @@
+{
+  "name": "Animated Highlight Box",
+  "effect": "box",
+  "duration": 145,
+  "exit": 120,
+  "background": "#64e6c3",
+  "active": "#0e1922",
+  "background_opacity": 100,
+  "travel_y": 0,
+  "shadow": 0
+}

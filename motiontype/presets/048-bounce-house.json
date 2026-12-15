@@ -1,0 +1,19 @@
+{
+  "name": "Bounce House",
+  "collection": "Kinetic",
+  "effect": "pop",
+  "font": "Trebuchet MS",
+  "size": 111,
+  "weight": 700,
+  "y": 69,
+  "travel_x": 0,
+  "travel_y": 58,
+  "spin": 12,
+  "duration": 387,
+  "stagger": 90,
+  "ease": "Bounce",
+  "color": "#ffbcb7",
+  "active": "#ffda57",
+  "exit": 186,
+  "shadow": 5
+}

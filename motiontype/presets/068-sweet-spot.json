@@ -1,0 +1,23 @@
+{
+  "name": "Sweet Spot",
+  "collection": "Social",
+  "effect": "box",
+  "font": "Trebuchet MS",
+  "size": 105,
+  "weight": 800,
+  "y": 65,
+  "travel_x": 16,
+  "travel_y": 0,
+  "spin": 0,
+  "duration": 202,
+  "stagger": 0,
+  "ease": "Ease In Out",
+  "color": "#fffdfe",
+  "active": "#3e1421",
+  "exit": 97,
+  "shadow": 0,
+  "background": "#ffa1cc",
+  "background_opacity": 100,
+  "padding": 17,
+  "radius": 30
+}

@@ -1,0 +1,23 @@
+{
+  "name": "Snowball",
+  "collection": "Social",
+  "effect": "box",
+  "font": "Verdana",
+  "size": 91,
+  "weight": 700,
+  "y": 71,
+  "travel_x": 0,
+  "travel_y": -23,
+  "spin": 0,
+  "duration": 215,
+  "stagger": 0,
+  "ease": "Ease Out",
+  "color": "#f4f9ff",
+  "active": "#161e30",
+  "exit": 103,
+  "shadow": 3,
+  "background": "#f4f9ff",
+  "background_opacity": 100,
+  "radius": 50,
+  "padding": 15
+}

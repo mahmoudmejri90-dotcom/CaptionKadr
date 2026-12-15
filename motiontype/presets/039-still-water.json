@@ -1,0 +1,23 @@
+{
+  "name": "Still Water",
+  "collection": "Cinema",
+  "effect": "cinematic",
+  "font": "Cambria",
+  "size": 94,
+  "weight": 400,
+  "y": 73,
+  "travel_x": 0,
+  "travel_y": -42,
+  "spin": 0,
+  "duration": 980,
+  "stagger": 0,
+  "ease": "Ease In Out",
+  "color": "#d0eaff",
+  "active": "#78ccff",
+  "exit": 450,
+  "shadow": 0,
+  "background": "#121f35",
+  "background_opacity": 69,
+  "radius": 3,
+  "padding": 19
+}

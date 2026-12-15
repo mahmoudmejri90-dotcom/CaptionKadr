@@ -1,0 +1,21 @@
+{
+  "name": "Darkroom",
+  "collection": "Cinema",
+  "effect": "cinematic",
+  "font": "Times New Roman",
+  "size": 136,
+  "weight": 700,
+  "y": 52,
+  "travel_x": 0,
+  "travel_y": 0,
+  "spin": 2,
+  "duration": 1050,
+  "stagger": 0,
+  "ease": "Ease In Out",
+  "color": "#faf5ee",
+  "active": "#f9daab",
+  "exit": 650,
+  "shadow": 7,
+  "material": "Satin",
+  "margin": 14
+}

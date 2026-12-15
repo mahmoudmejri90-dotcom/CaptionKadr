@@ -1,0 +1,20 @@
+{
+  "name": "Midnight Reel",
+  "collection": "Cinema",
+  "effect": "wipe",
+  "font": "Georgia",
+  "size": 109,
+  "weight": 700,
+  "y": 63,
+  "travel_x": -76,
+  "travel_y": 0,
+  "spin": -2,
+  "duration": 720,
+  "stagger": 0,
+  "ease": "Ease Out",
+  "color": "#e4d9fe",
+  "active": "#cbabff",
+  "exit": 346,
+  "shadow": 0,
+  "material": "Satin"
+}

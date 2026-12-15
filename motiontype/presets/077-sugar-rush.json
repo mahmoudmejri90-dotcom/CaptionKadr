@@ -1,0 +1,21 @@
+{
+  "name": "Sugar Rush",
+  "collection": "Social",
+  "effect": "pop",
+  "font": "Arial",
+  "size": 107,
+  "weight": 900,
+  "y": 69,
+  "travel_x": 36,
+  "travel_y": 48,
+  "spin": -11,
+  "duration": 285,
+  "stagger": 62,
+  "ease": "Back Out",
+  "color": "#ffec54",
+  "active": "#ff8961",
+  "exit": 137,
+  "shadow": 6,
+  "outline": 3,
+  "outline_color": "#552069"
+}

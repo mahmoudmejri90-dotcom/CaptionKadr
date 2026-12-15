@@ -1,0 +1,21 @@
+{
+  "name": "Headline",
+  "collection": "Social",
+  "effect": "viral",
+  "font": "Arial",
+  "size": 102,
+  "weight": 900,
+  "y": 62,
+  "travel_x": -51,
+  "travel_y": 0,
+  "spin": 3,
+  "duration": 245,
+  "stagger": 0,
+  "ease": "Ease Out",
+  "color": "#ffffff",
+  "active": "#ff7322",
+  "exit": 118,
+  "shadow": 6,
+  "outline": 2,
+  "rotation": -2
+}

@@ -1,0 +1,21 @@
+{
+  "name": "Tilt Shift",
+  "collection": "Kinetic",
+  "effect": "kinetic",
+  "font": "Arial",
+  "size": 102,
+  "weight": 900,
+  "y": 53,
+  "travel_x": 56,
+  "travel_y": 90,
+  "spin": -21,
+  "duration": 486,
+  "stagger": 64,
+  "ease": "Ease In Out",
+  "color": "#ffffff",
+  "active": "#24babb",
+  "exit": 233,
+  "shadow": 6,
+  "rotation": 3,
+  "margin": 12
+}

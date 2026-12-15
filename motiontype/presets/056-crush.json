@@ -1,0 +1,21 @@
+{
+  "name": "Crush",
+  "collection": "Kinetic",
+  "effect": "pop",
+  "font": "Impact",
+  "size": 151,
+  "weight": 700,
+  "y": 56,
+  "travel_x": 0,
+  "travel_y": -47,
+  "spin": 1,
+  "duration": 312,
+  "stagger": 128,
+  "ease": "Ease Out",
+  "color": "#f8f0de",
+  "active": "#fd8147",
+  "exit": 150,
+  "shadow": 4,
+  "outline": 4,
+  "words": 3
+}

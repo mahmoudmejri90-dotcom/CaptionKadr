@@ -1,0 +1,19 @@
+{
+  "name": "Springboard",
+  "collection": "Kinetic",
+  "effect": "pop",
+  "font": "Verdana",
+  "size": 100,
+  "weight": 700,
+  "y": 74,
+  "travel_x": -46,
+  "travel_y": 48,
+  "spin": -8,
+  "duration": 343,
+  "stagger": 98,
+  "ease": "Back Out",
+  "color": "#69f7d0",
+  "active": "#ffe549",
+  "exit": 165,
+  "shadow": 6
+}

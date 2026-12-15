@@ -1,0 +1,21 @@
+{
+  "name": "Echo Beat",
+  "collection": "Kinetic",
+  "effect": "wave",
+  "font": "Consolas",
+  "size": 95,
+  "weight": 700,
+  "y": 70,
+  "travel_x": 42,
+  "travel_y": 20,
+  "spin": 6,
+  "duration": 350,
+  "stagger": 63,
+  "ease": "Ease Out",
+  "color": "#b9e5ff",
+  "active": "#79f4e0",
+  "exit": 168,
+  "shadow": 0,
+  "glow": 3,
+  "intensity": 139
+}

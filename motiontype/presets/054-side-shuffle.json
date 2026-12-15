@@ -1,0 +1,20 @@
+{
+  "name": "Side Shuffle",
+  "collection": "Kinetic",
+  "effect": "kinetic",
+  "font": "Trebuchet MS",
+  "size": 106,
+  "weight": 800,
+  "y": 69,
+  "travel_x": -90,
+  "travel_y": -60,
+  "spin": 14,
+  "duration": 364,
+  "stagger": 143,
+  "ease": "Ease Out",
+  "color": "#76e7c7",
+  "active": "#fef2a9",
+  "exit": 175,
+  "shadow": 0,
+  "outline": 1
+}

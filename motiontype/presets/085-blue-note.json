@@ -1,0 +1,19 @@
+{
+  "name": "Blue Note",
+  "collection": "Karaoke",
+  "effect": "underline",
+  "font": "Georgia",
+  "size": 101,
+  "weight": 700,
+  "y": 70,
+  "travel_x": 0,
+  "travel_y": 15,
+  "spin": 0,
+  "duration": 454,
+  "stagger": 0,
+  "ease": "Ease In Out",
+  "color": "#ebecff",
+  "active": "#9bc6ff",
+  "exit": 218,
+  "shadow": 3
+}

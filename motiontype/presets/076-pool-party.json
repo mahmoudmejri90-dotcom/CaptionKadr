@@ -1,0 +1,21 @@
+{
+  "name": "Pool Party",
+  "collection": "Social",
+  "effect": "wave",
+  "font": "Segoe UI",
+  "size": 96,
+  "weight": 800,
+  "y": 54,
+  "travel_x": -25,
+  "travel_y": 9,
+  "spin": 4,
+  "duration": 269,
+  "stagger": 76,
+  "ease": "Ease Out",
+  "color": "#cff7ff",
+  "active": "#50ffcc",
+  "exit": 129,
+  "shadow": 0,
+  "outline": 2,
+  "outline_color": "#164076"
+}

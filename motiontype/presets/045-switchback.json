@@ -1,0 +1,19 @@
+{
+  "name": "Switchback",
+  "collection": "Kinetic",
+  "effect": "kinetic",
+  "font": "Arial",
+  "size": 102,
+  "weight": 900,
+  "y": 64,
+  "travel_x": -120,
+  "travel_y": 30,
+  "spin": -9,
+  "duration": 315,
+  "stagger": 76,
+  "ease": "Back Out",
+  "color": "#ffffff",
+  "active": "#b8ff2d",
+  "exit": 151,
+  "shadow": 5
+}

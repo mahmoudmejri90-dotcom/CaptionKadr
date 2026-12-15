@@ -1,0 +1,21 @@
+{
+  "name": "Crayon",
+  "collection": "Social",
+  "effect": "underline",
+  "font": "Trebuchet MS",
+  "size": 106,
+  "weight": 700,
+  "y": 64,
+  "travel_x": 0,
+  "travel_y": 23,
+  "spin": 0,
+  "duration": 326,
+  "stagger": 0,
+  "ease": "Back Out",
+  "color": "#fdf1ce",
+  "active": "#ffa647",
+  "exit": 156,
+  "shadow": 0,
+  "outline": 2,
+  "outline_color": "#331625"
+}

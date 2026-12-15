@@ -1,0 +1,19 @@
+{
+  "name": "Acoustic",
+  "collection": "Karaoke",
+  "effect": "karaoke",
+  "font": "Georgia",
+  "size": 95,
+  "weight": 400,
+  "y": 72,
+  "travel_x": 0,
+  "travel_y": 17,
+  "spin": 0,
+  "duration": 633,
+  "stagger": 0,
+  "ease": "Ease In Out",
+  "color": "#b7afa6",
+  "active": "#ffce83",
+  "exit": 304,
+  "shadow": 2
+}

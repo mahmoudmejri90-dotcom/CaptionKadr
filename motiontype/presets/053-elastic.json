@@ -1,0 +1,20 @@
+{
+  "name": "Elastic",
+  "collection": "Kinetic",
+  "effect": "pop",
+  "font": "Segoe UI",
+  "size": 115,
+  "weight": 900,
+  "y": 66,
+  "travel_x": 64,
+  "travel_y": 31,
+  "spin": 9,
+  "duration": 440,
+  "stagger": 97,
+  "ease": "Back Out",
+  "color": "#ffffef",
+  "active": "#32f690",
+  "exit": 211,
+  "shadow": 5,
+  "intensity": 145
+}

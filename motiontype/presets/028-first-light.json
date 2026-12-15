@@ -1,0 +1,19 @@
+{
+  "name": "First Light",
+  "collection": "Cinema",
+  "effect": "reveal",
+  "font": "Palatino Linotype",
+  "size": 100,
+  "weight": 700,
+  "y": 64,
+  "travel_x": 0,
+  "travel_y": 25,
+  "spin": 0,
+  "duration": 670,
+  "stagger": 113,
+  "ease": "Ease Out",
+  "color": "#f9e3bc",
+  "active": "#ffffff",
+  "exit": 322,
+  "shadow": 2
+}

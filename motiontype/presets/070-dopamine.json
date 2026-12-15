@@ -1,0 +1,20 @@
+{
+  "name": "Dopamine",
+  "collection": "Social",
+  "effect": "wave",
+  "font": "Arial",
+  "size": 106,
+  "weight": 900,
+  "y": 61,
+  "travel_x": 0,
+  "travel_y": 20,
+  "spin": 7,
+  "duration": 294,
+  "stagger": 75,
+  "ease": "Back Out",
+  "color": "#fdf6ff",
+  "active": "#ff9cfc",
+  "exit": 141,
+  "shadow": 5,
+  "outline": 2
+}

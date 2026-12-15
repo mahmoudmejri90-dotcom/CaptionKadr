@@ -1,0 +1,11 @@
+{
+  "name": "Kinetic Typography",
+  "effect": "kinetic",
+  "duration": 420,
+  "ease": "Ease In Out",
+  "travel_x": -64,
+  "travel_y": 28,
+  "stagger": 105,
+  "spin": -5,
+  "active": "#74f0ce"
+}

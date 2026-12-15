@@ -1,0 +1,10 @@
+{
+  "name": "Cinematic",
+  "effect": "cinematic",
+  "font": "Georgia",
+  "weight": 400,
+  "duration": 520,
+  "exit": 420,
+  "ease": "Ease In Out",
+  "travel_y": 24
+}

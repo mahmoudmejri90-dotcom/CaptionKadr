@@ -1,0 +1,22 @@
+{
+  "name": "Radio Glow",
+  "collection": "Karaoke",
+  "effect": "karaoke",
+  "font": "Verdana",
+  "size": 97,
+  "weight": 700,
+  "y": 71,
+  "travel_x": 0,
+  "travel_y": 0,
+  "spin": -2,
+  "duration": 410,
+  "stagger": 0,
+  "ease": "Ease Out",
+  "color": "#adb1d3",
+  "active": "#ff98eb",
+  "exit": 197,
+  "shadow": 0,
+  "glow": 5,
+  "outline": 1,
+  "outline_color": "#2c1a45"
+}

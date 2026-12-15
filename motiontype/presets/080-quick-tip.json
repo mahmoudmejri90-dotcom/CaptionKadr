@@ -1,0 +1,23 @@
+{
+  "name": "Quick Tip",
+  "collection": "Social",
+  "effect": "underline",
+  "font": "Verdana",
+  "size": 86,
+  "weight": 700,
+  "y": 76,
+  "travel_x": 0,
+  "travel_y": 28,
+  "spin": 0,
+  "duration": 290,
+  "stagger": 0,
+  "ease": "Ease Out",
+  "color": "#eff3fb",
+  "active": "#62f3dd",
+  "exit": 139,
+  "shadow": 0,
+  "background": "#091c27",
+  "background_opacity": 93,
+  "padding": 21,
+  "radius": 23
+}

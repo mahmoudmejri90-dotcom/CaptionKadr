@@ -1,0 +1,20 @@
+{
+  "name": "Disco Steps",
+  "collection": "Kinetic",
+  "effect": "wave",
+  "font": "Verdana",
+  "size": 101,
+  "weight": 700,
+  "y": 66,
+  "travel_x": -20,
+  "travel_y": 15,
+  "spin": -7,
+  "duration": 320,
+  "stagger": 97,
+  "ease": "Ease In Out",
+  "color": "#f9deff",
+  "active": "#ef92ff",
+  "exit": 154,
+  "shadow": 0,
+  "outline": 2
+}

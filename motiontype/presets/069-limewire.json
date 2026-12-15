@@ -1,0 +1,23 @@
+{
+  "name": "Limewire",
+  "collection": "Social",
+  "effect": "pulse",
+  "font": "Impact",
+  "size": 130,
+  "weight": 700,
+  "y": 68,
+  "travel_x": 42,
+  "travel_y": 13,
+  "spin": -3,
+  "duration": 242,
+  "stagger": 0,
+  "ease": "Ease Out",
+  "color": "#ffffff",
+  "active": "#b9ff37",
+  "exit": 116,
+  "shadow": 0,
+  "outline": 4,
+  "outline_color": "#121812",
+  "words": 4,
+  "intensity": 119
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Track Light",
+  "collection": "Karaoke",
+  "effect": "underline",
+  "font": "Impact",
+  "size": 123,
+  "weight": 700,
+  "y": 65,
+  "travel_x": -48,
+  "travel_y": 0,
+  "spin": 0,
+  "duration": 256,
+  "stagger": 0,
+  "ease": "Ease Out",
+  "color": "#ffffff",
+  "active": "#daff55",
+  "exit": 123,
+  "shadow": 4
+}

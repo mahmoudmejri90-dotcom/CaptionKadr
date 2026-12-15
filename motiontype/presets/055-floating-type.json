@@ -1,0 +1,20 @@
+{
+  "name": "Floating Type",
+  "collection": "Kinetic",
+  "effect": "wave",
+  "font": "Georgia",
+  "size": 103,
+  "weight": 700,
+  "y": 55,
+  "travel_x": 0,
+  "travel_y": 11,
+  "spin": 0,
+  "duration": 637,
+  "stagger": 102,
+  "ease": "Ease In Out",
+  "color": "#f4f0ff",
+  "active": "#faabd7",
+  "exit": 306,
+  "shadow": 0,
+  "intensity": 72
+}

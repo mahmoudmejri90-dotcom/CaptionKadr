@@ -1,0 +1,20 @@
+{
+  "name": "Pendulum",
+  "collection": "Kinetic",
+  "effect": "wave",
+  "font": "Segoe UI",
+  "size": 111,
+  "weight": 700,
+  "y": 52,
+  "travel_x": -52,
+  "travel_y": -20,
+  "spin": 19,
+  "duration": 407,
+  "stagger": 104,
+  "ease": "Ease In Out",
+  "color": "#ead8ff",
+  "active": "#ff99eb",
+  "exit": 195,
+  "shadow": 3,
+  "intensity": 157
+}

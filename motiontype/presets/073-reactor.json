@@ -1,0 +1,23 @@
+{
+  "name": "Reactor",
+  "collection": "Social",
+  "effect": "pulse",
+  "font": "Segoe UI",
+  "size": 98,
+  "weight": 800,
+  "y": 68,
+  "travel_x": 0,
+  "travel_y": 42,
+  "spin": 5,
+  "duration": 310,
+  "stagger": 0,
+  "ease": "Back Out",
+  "color": "#f5f4fa",
+  "active": "#ffb429",
+  "exit": 149,
+  "shadow": 0,
+  "background": "#16171f",
+  "background_opacity": 94,
+  "radius": 30,
+  "padding": 18
+}

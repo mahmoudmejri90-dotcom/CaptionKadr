@@ -1,0 +1,20 @@
+{
+  "name": "Velvet",
+  "collection": "Cinema",
+  "effect": "cinematic",
+  "font": "Georgia",
+  "size": 114,
+  "weight": 700,
+  "y": 53,
+  "travel_x": 0,
+  "travel_y": 0,
+  "spin": -3,
+  "duration": 810,
+  "stagger": 0,
+  "ease": "Ease Out",
+  "color": "#ffdfdf",
+  "active": "#d2acfb",
+  "exit": 582,
+  "shadow": 0,
+  "material": "Glass"
+}

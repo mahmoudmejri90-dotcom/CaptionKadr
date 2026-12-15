@@ -1,0 +1,20 @@
+{
+  "name": "Wide Awake",
+  "collection": "Cinema",
+  "effect": "kinetic",
+  "font": "Verdana",
+  "size": 94,
+  "weight": 700,
+  "y": 51,
+  "travel_x": 0,
+  "travel_y": 84,
+  "spin": 0,
+  "duration": 520,
+  "stagger": 81,
+  "ease": "Ease In Out",
+  "color": "#ffffff",
+  "active": "#69d6d1",
+  "exit": 250,
+  "shadow": 4,
+  "words": 4
+}

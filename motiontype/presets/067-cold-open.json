@@ -1,0 +1,20 @@
+{
+  "name": "Cold Open",
+  "collection": "Social",
+  "effect": "pulse",
+  "font": "Arial",
+  "size": 102,
+  "weight": 900,
+  "y": 58,
+  "travel_x": 0,
+  "travel_y": -27,
+  "spin": 0,
+  "duration": 305,
+  "stagger": 0,
+  "ease": "Ease Out",
+  "color": "#fdf4ff",
+  "active": "#7af6ff",
+  "exit": 146,
+  "shadow": 4,
+  "outline": 2
+}

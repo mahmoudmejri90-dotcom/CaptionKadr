@@ -1,0 +1,19 @@
+{
+  "name": "Rose Garden",
+  "collection": "Cinema",
+  "effect": "kinetic",
+  "font": "Georgia",
+  "size": 88,
+  "weight": 400,
+  "y": 56,
+  "travel_x": -16,
+  "travel_y": 27,
+  "spin": -4,
+  "duration": 680,
+  "stagger": 146,
+  "ease": "Ease Out",
+  "color": "#f9e8e2",
+  "active": "#e8a185",
+  "exit": 326,
+  "shadow": 1
+}

@@ -1,0 +1,22 @@
+{
+  "name": "Thunder",
+  "collection": "Social",
+  "effect": "viral",
+  "font": "Segoe UI",
+  "size": 108,
+  "weight": 900,
+  "y": 64,
+  "travel_x": 0,
+  "travel_y": 53,
+  "spin": -5,
+  "duration": 199,
+  "stagger": 0,
+  "ease": "Back Out",
+  "color": "#eeeeff",
+  "active": "#d3aeff",
+  "exit": 96,
+  "shadow": 0,
+  "outline": 3,
+  "outline_color": "#30225a",
+  "glow": 3
+}

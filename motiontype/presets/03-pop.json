@@ -1,0 +1,9 @@
+{
+  "name": "Dynamic Pop",
+  "effect": "pop",
+  "weight": 800,
+  "outline": 2,
+  "duration": 330,
+  "stagger": 112,
+  "travel_y": 0
+}

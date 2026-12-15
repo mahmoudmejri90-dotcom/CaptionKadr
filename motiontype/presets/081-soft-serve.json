@@ -1,0 +1,22 @@
+{
+  "name": "Soft Serve",
+  "collection": "Social",
+  "effect": "pulse",
+  "font": "Trebuchet MS",
+  "size": 96,
+  "weight": 800,
+  "y": 71,
+  "travel_x": -12,
+  "travel_y": -19,
+  "spin": 4,
+  "duration": 331,
+  "stagger": 0,
+  "ease": "Ease In Out",
+  "color": "#f9f4ed",
+  "active": "#f7b5d7",
+  "exit": 159,
+  "shadow": 0,
+  "outline": 1,
+  "outline_color": "#352138",
+  "intensity": 76
+}

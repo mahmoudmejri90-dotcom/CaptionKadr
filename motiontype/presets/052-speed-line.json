@@ -1,0 +1,20 @@
+{
+  "name": "Speed Line",
+  "collection": "Kinetic",
+  "effect": "wipe",
+  "font": "Impact",
+  "size": 129,
+  "weight": 800,
+  "y": 53,
+  "travel_x": -130,
+  "travel_y": 0,
+  "spin": 0,
+  "duration": 509,
+  "stagger": 0,
+  "ease": "Ease Out",
+  "color": "#fa7359",
+  "active": "#fffbdf",
+  "exit": 244,
+  "shadow": 6,
+  "rotation": -4
+}

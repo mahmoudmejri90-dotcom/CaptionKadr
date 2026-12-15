@@ -1,0 +1,22 @@
+{
+  "name": "Lemon Twist",
+  "collection": "Kinetic",
+  "effect": "pop",
+  "font": "Arial",
+  "size": 112,
+  "weight": 900,
+  "y": 60,
+  "travel_x": 0,
+  "travel_y": 0,
+  "spin": -32,
+  "duration": 402,
+  "stagger": 111,
+  "ease": "Back Out",
+  "color": "#fdff66",
+  "active": "#ffffff",
+  "exit": 193,
+  "shadow": 0,
+  "outline": 3,
+  "rotation": -3,
+  "margin": 11
+}

@@ -1,0 +1,10 @@
+{
+  "name": "Viral Word Highlight",
+  "effect": "viral",
+  "outline": 3,
+  "duration": 100,
+  "exit": 90,
+  "travel_y": 0,
+  "size": 94,
+  "words": 5
+}

@@ -1,0 +1,20 @@
+{
+  "name": "Launch Pad",
+  "collection": "Kinetic",
+  "effect": "kinetic",
+  "font": "Arial",
+  "size": 96,
+  "weight": 900,
+  "y": 63,
+  "travel_x": 0,
+  "travel_y": 162,
+  "spin": 5,
+  "duration": 520,
+  "stagger": 53,
+  "ease": "Back Out",
+  "color": "#ffa94b",
+  "active": "#f8e9ff",
+  "exit": 250,
+  "shadow": 0,
+  "outline": 2
+}
