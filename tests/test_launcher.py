@@ -15,8 +15,8 @@ from PySide6.QtWidgets import QLabel
 from main import library_root, select_startup
 from motiontype.collections_pack import GROUPS
 from motiontype.cues import Cue
-from motiontype.gallery import Gallery, sections
-from motiontype.i18n import LANGS
+from motiontype.gallery import Gallery, fits, sections
+from motiontype.i18n import LANGS, Locale
 from motiontype.launcher import Launcher, NewProject
 from motiontype.library import Choice, documents, valid_name
 from motiontype.project import Library, Project, atomic, packed
@@ -306,6 +306,56 @@ class Startup(TestCase):
 
 
 class StudioCollections(TestCase):
+    def test_preset_terms_match_the_displayed_effect_and_series(self):
+        t = Locale("en")
+
+        def matches(query):
+            return {i for i, s in enumerate(STYLES) if fits(s, query, "All", (), t)}
+
+        for effect, queries in (
+            ("wave", ("Wave", "Vague", "موجة")),
+            ("build", ("word-by-word", "MOT A MOT", "كلمة بكلمة")),
+            ("track", ("Follow dot", "point mobile", "نقطة متابعة")),
+        ):
+            expected = {i for i, s in enumerate(STYLES) if s["effect"] == effect}
+            for query in queries:
+                with self.subTest(query=query):
+                    self.assertEqual(matches(query), expected)
+        for query in ("3D · Liquid metal", "metal liquide", "معدن سائل"):
+            self.assertEqual(
+                matches(query),
+                {i for i, s in enumerate(STYLES) if s["series"] == "3D · Liquid metal"},
+            )
+        self.assertEqual(matches("cinetique"), matches("Cinétique"))
+        self.assertEqual(matches("التوهّج"), matches("التوهج"))
+        self.assertEqual(len(matches("ثلاثي الأبعاد")), 1680)
+        self.assertEqual(len(matches("New")), 3000)
+
+    def test_both_search_boxes_and_live_favorites(self):
+        e = Editor()
+        self.addCleanup(e.close)
+        b = e.browser
+        g = Gallery(e)
+        self.addCleanup(g.reject)
+        b.star.click()
+        self.assertFalse(b.empty_favorites.isHidden())
+        b.star.click()
+        self.assertTrue(b.empty_favorites.isHidden())
+        for query in ("3D, Chrome", "3d، كروم", "Chrome 3D"):
+            b.query.setText(query)
+            g.query.setText(query)
+            self.assertEqual(b.number.text(), "223 / 3340")
+            self.assertEqual(b.number.text(), g.total.text())
+        b.query.setText("Favorites")
+        self.assertEqual(b.number.text(), "0 / 3340")
+        g.star.click()
+        self.assertEqual(b.number.text(), "1 / 3340")
+        g.query.setText("Favorites")
+        self.assertEqual(b.number.text(), g.total.text())
+        g.star.click()
+        self.assertIsNone(g.choice)
+        self.assertEqual(b.number.text(), "0 / 3340")
+
     def test_3000_studio_presets(self):
         from motiontype.styles import DEFAULT
 

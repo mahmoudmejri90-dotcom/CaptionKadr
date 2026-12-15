@@ -7,7 +7,7 @@ from unittest.mock import patch
 
 from PySide6.QtCore import QMimeData, QPoint, QPointF, Qt, QUrl
 from PySide6.QtGui import QDragEnterEvent, QDropEvent, QImage
-from PySide6.QtTest import QTest
+from PySide6.QtTest import QSignalSpy, QTest
 
 from motiontype.cues import Cue, parse_vtt, parse_words
 from motiontype.editing import divide, find_changes, merge, problems, shift, trim
@@ -349,6 +349,41 @@ class EditorTests(unittest.TestCase):
         lib = Library(self.root)
         self.assertEqual(lib.restore(), state)
         self.assertFalse(lib.recovered)
+
+    def test_typing_does_not_postpone_recovery_or_rewrite_idle_snapshots(self):
+        e = self.e
+        self.assertTrue(e.commit())
+        original = e.library.path.read_bytes()
+        timer = e.recovery_timer
+        self.assertTrue(timer.isSingleShot())
+        timer.setInterval(150)
+        ticks = QSignalSpy(timer.timeout)
+        e.edit.setPlainText("First edit")
+        self.assertTrue(timer.isActive())
+        pending = timer.timerId()
+        # Restarting a QTimer allocates a new id and pushes its deadline back.
+        e.edit.setPlainText("Next edit")
+        self.assertEqual(timer.timerId(), pending)
+        with patch.object(e.library, "checkpoint", wraps=e.library.checkpoint) as save:
+            self.assertTrue(ticks.wait(3000))
+            QTest.qWait(200)
+            save.assert_called_once()
+            self.assertFalse(timer.isActive())
+            lib = Library(self.root)
+            self.assertEqual(lib.restore(), e.snapshot())
+            self.assertTrue(lib.recovered)
+            self.assertTrue(e.dirty)
+            self.assertEqual(e.library.path.read_bytes(), original)
+            e.edit.setPlainText("One more edit")
+            self.assertTrue(timer.isActive())
+            self.assertTrue(ticks.wait(3000))
+            self.assertEqual(save.call_count, 2)
+            self.assertEqual(Library(self.root).restore(), e.snapshot())
+            e.edit.setPlainText("Final edit")
+            self.assertTrue(timer.isActive())
+            e.auto_commit()
+            self.assertFalse(timer.isActive())
+            self.assertEqual(Library.open(e.library.path)[0], e.snapshot())
 
     def test_lost_session_restored_and_new_project(self):
         e = self.e
