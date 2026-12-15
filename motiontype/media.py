@@ -2,8 +2,8 @@
 
 from pathlib import Path
 
-from PySide6.QtCore import QObject, QProcess, QUrl, Signal
-from PySide6.QtMultimedia import QAudioOutput, QMediaPlayer, QVideoSink
+from PySide6.QtCore import QObject, QProcess, Qt, QTimer, QUrl, Signal, Slot
+from PySide6.QtMultimedia import QAudioOutput, QMediaPlayer, QVideoFrame, QVideoSink
 
 from .export import ffmpeg
 
@@ -66,8 +66,12 @@ class Reference(QObject):
         self.ready = False
         self.initialized = False
         self.last_video_ms = -1
+        self.seek_timer = QTimer(self)
+        self.seek_timer.setSingleShot(True)
+        self.seek_timer.timeout.connect(self.apply_seek)
 
     def clear(self):
+        self.seek_timer.stop()
         if self.analysis:
             self.analysis.kill()
             self.analysis.waitForFinished(1500)
@@ -82,6 +86,8 @@ class Reference(QObject):
             player.mediaStatusChanged.disconnect(self.status)
             player.durationChanged.disconnect(self.length)
             player.errorOccurred.disconnect(self.error)
+            if self.output:
+                player.setAudioOutput(None)
             player.deleteLater()
         self.path = self.picture = self.output = self.sink = None
         self.peaks = bytearray()
@@ -99,13 +105,11 @@ class Reference(QObject):
         self.initialized = False
         self.wanted = round(position)
         self.player = p = QMediaPlayer(self)
-        self.output = QAudioOutput(p)
-        self.output.setMuted(self.muted)
         self.sink = QVideoSink(p)
-        p.setAudioOutput(self.output)
+        self.mute(self.muted)
         p.setVideoSink(self.sink)
-        self.sink.videoFrameChanged.connect(self.accept_frame)
-        p.mediaStatusChanged.connect(self.status)
+        self.sink.videoFrameChanged.connect(self.accept_frame, Qt.QueuedConnection)
+        p.mediaStatusChanged.connect(self.status, Qt.QueuedConnection)
         p.durationChanged.connect(self.length)
         p.errorOccurred.connect(self.error)
         p.setSource(QUrl.fromLocalFile(str(path)))
@@ -122,6 +126,7 @@ class Reference(QObject):
             self.duration = min(359999999, value)
             self.changed.emit()
 
+    @Slot(QMediaPlayer.MediaStatus)
     def status(self, status):
         if self.sender() is not self.player or not self.player:
             return
@@ -132,12 +137,15 @@ class Reference(QObject):
             self.duration = min(359999999, self.player.duration())
             if self.has_audio:
                 self.waveform()
-            self.changed.emit()
             self.player.pause()
+            self.changed.emit()
+            if self.sender() is not self.player or not self.ready:
+                return
             self.seek(self.wanted)
             if self.start_when_ready:
                 self.play(self.wanted)
 
+    @Slot(QVideoFrame)
     def accept_frame(self, frame):
         if not self.sink or self.sender() is not self.sink or not frame.isValid():
             return
@@ -160,11 +168,23 @@ class Reference(QObject):
 
     def mute(self, on):
         self.muted = on
+        # Silent previews don't need to open a Windows audio device. Attach it
+        # on demand, independently of waveform analysis and the export track.
+        if not on and self.player and self.output is None:
+            self.output = QAudioOutput(self.player)
+            self.player.setAudioOutput(self.output)
         if self.output:
             self.output.setMuted(on)
 
     def seek(self, ms):
         self.wanted = max(0, round(ms))
+        # Coalesce scrubs and discard any pending seek when switching projects.
+        # Starting a decoder seek just before deleting the player can block Qt.
+        if self.ready and self.duration:
+            self.seek_timer.start(0)
+
+    def apply_seek(self):
+        self.seek_timer.stop()
         if self.ready and self.duration:
             # Seek just inside the desired frame, past an inclusive prior end.
             self.player.setPosition(
@@ -177,6 +197,7 @@ class Reference(QObject):
         self.start_when_ready = True
         self.seek(ms)
         if self.ready and self.wanted < self.duration:
+            self.apply_seek()
             self.player.play()
 
     def pause(self):
