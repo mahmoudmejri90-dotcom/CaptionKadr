@@ -138,7 +138,8 @@ class Session:
     def mark_changed(self):
         self.dirty = True
         self.saved_state("Saving")
-        if self.library:
+        # Keep the first edit's deadline so continuous typing cannot starve recovery.
+        if self.library and not self.recovery_timer.isActive():
             self.recovery_timer.start()
 
     def remember(self, label="Edit", group=None):

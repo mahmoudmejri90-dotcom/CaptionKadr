@@ -32,6 +32,11 @@ def load_audio(path):
 
 
 def run(job):
+    # The private Windows runtime includes the VC libraries beside Shiboken.
+    # Keep the directory handle alive through inference, without a global PATH change.
+    dlls = Path(sys.executable).parent / "Lib" / "site-packages" / "shiboken6"
+    if sys.platform == "win32" and dlls.is_dir():
+        _runtime = os.add_dll_directory(str(dlls))
     import numpy as np
     from faster_whisper import WhisperModel
 

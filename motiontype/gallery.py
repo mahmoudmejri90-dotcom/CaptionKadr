@@ -1,7 +1,10 @@
 """A non-destructive audition window driven by the same vector renderer as export."""
 
+import re
+import unicodedata
 from collections import Counter
 from dataclasses import replace
+from functools import lru_cache
 from time import perf_counter
 
 from PySide6.QtCore import QSize, Qt, QTimer
@@ -22,6 +25,7 @@ from PySide6.QtWidgets import (
 from . import APP_NAME
 from .collections_pack import GROUPS
 from .cues import Cue
+from .i18n import Locale
 from .render import Renderer
 from .selection import ALL, GROUP, targets
 from .widgets import Monitor, button, combo, label, row
@@ -83,6 +87,100 @@ def sections(styles, favorites):
     return counts
 
 
+# Keep the series names stable in saved projects and favorites. Search also
+# understands their subjects in French and Arabic, regardless of the UI locale.
+_SERIES_KEYWORDS = {
+    "3D · Foil stamp": "dorure à chaud ختم معدني",
+    "3D · Fused glass": "verre fondu زجاج منصهر",
+    "3D · Liquid metal": "métal liquide معدن سائل",
+    "3D · Monument": "monumental نصب تذكاري",
+    "3D · Moonlight": "clair de lune ضوء القمر",
+    "3D · Neon arcade": "arcade néon ألعاب نيون",
+    "3D · Night club": "boîte de nuit ناد ليلي",
+    "3D · Opal skies": "ciel opale سماء أوبال",
+    "3D · Paper city": "ville de papier مدينة ورقية",
+    "3D · Polar ice": "glace polaire جليد قطبي",
+    "3D · Pop toys": "jouets pop ألعاب ملونة",
+    "3D · Retro signs": "enseignes rétro لافتات قديمة",
+    "3D · Soft satin": "satin doux ساتان ناعم",
+    "3D · Speedway": "circuit de course حلبة سباق",
+    "3D · Velvet stage": "scène de velours مسرح مخملي",
+    "Beat cuts": "coupes rythmiques إيقاع",
+    "Digital trails": "traînées numériques آثار رقمية",
+    "Documentary": "documentaire وثائقي",
+    "Elastic type": "texte élastique خط مرن",
+    "Film noir": "film noir فيلم أسود",
+    "Live vocals": "chant en direct غناء مباشر",
+    "Lower thirds": "tiers inférieur bandeau شريط سفلي",
+    "Lyric stage": "paroles de chanson كلمات الأغاني",
+    "Magazine": "magazine مجلة",
+    "News desk": "journal télévisé actualités أخبار",
+    "Opening credits": "générique d'ouverture شارة البداية",
+    "Podcast": "balado بودكاست",
+    "Reels hooks": "accroches reels ريلز",
+    "Short stories": "histoires courtes قصص قصيرة",
+    "Sing along": "chanter ensemble غناء جماعي",
+}
+_SEARCH_LOCALES = tuple(Locale(code) for code in ("en", "fr", "ar"))
+_MARKS = re.compile("[\u0300-\u036f\u0640\u064b-\u065f\u0670]")
+_SEPARATORS = re.compile(r"[\s_,،;؛:./·…'’‐‑–—-]+")
+
+
+def _normalize(text):
+    folded = unicodedata.normalize("NFKD", text.casefold())
+    return _SEPARATORS.sub(" ", _MARKS.sub("", folded)).strip()
+
+
+# Treat complete multiword titles as phrases. For example, "liquid metal"
+# should not match "Liquid Tin" just because its material is "Métal".
+_PHRASES = {
+    _normalize(title.removeprefix("3D · "))
+    for title in GROUPS
+    if " " in title.removeprefix("3D · ")
+} | {_normalize(t("Build")) for t in _SEARCH_LOCALES}
+
+
+@lru_cache(maxsize=8192)
+def _labels(key, t):
+    words = dict.fromkeys([key, t(key), *(loc(key) for loc in _SEARCH_LOCALES)])
+    return _normalize(" ".join(words))
+
+
+@lru_cache(maxsize=4096)
+def _tags(name, effect, series, font, material, collection, glow, orbit, shine, t):
+    # Both preset views share this bounded index. Favorites stay outside it.
+    effect_label = "Follow dot" if effect == "track" else effect.title()
+    return " ".join(
+        (
+            _labels(name, t),
+            effect,
+            _labels(effect_label, t),
+            _labels(series, t),
+            _normalize(_SERIES_KEYWORDS.get(series, "")),
+            _labels(font, t),
+            _labels(material, t),
+            _labels(collection, t),
+            _normalize("ثلاثي الأبعاد") if collection == "3D" else "",
+            _labels("Glow", t) if glow else "",
+            _labels("Orbit", t) if orbit else "",
+            _labels("Shine", t) if shine else "",
+        )
+    )
+
+
+@lru_cache(maxsize=16)
+def _terms(query, t):
+    phrase = _normalize(query)
+    for key in ("Favorites", "New"):
+        if phrase in (key.casefold(), _normalize(t(key))):
+            return key, ()
+    if phrase in _PHRASES:
+        return None, (phrase,)
+    if phrase.startswith("3d ") and phrase[3:] in _PHRASES:
+        return None, ("3d", phrase[3:])
+    return None, tuple(phrase.split())
+
+
 def fits(style, query, group, favorites, t):
     if group == "Favorites":
         if style["name"] not in favorites:
@@ -94,24 +192,24 @@ def fits(style, query, group, favorites, t):
         return False
     if not query:
         return True
-    tags = " ".join(
-        [
-            style["name"],
-            t(style["name"]),
-            style["effect"],
-            style.get("series", ""),
-            t(style.get("series", "")),
-            "glow " + t("Glow") if style["glow"] else "",
-            style["font"],
-            style["material"],
-            t(style["material"]),
-            "orbit " + t("Orbit") if style["orbit"] else "",
-            "shine " + t("Shine") if style["sheen"] else "",
-            style["collection"],
-            t(style["collection"]),
-        ]
-    ).casefold()
-    return all(part in tags for part in query.casefold().split())
+    section, terms = _terms(query, t)
+    if section == "Favorites":
+        return style["name"] in favorites
+    if section == "New":
+        return style.get("series") in GROUPS
+    tags = _tags(
+        style["name"],
+        style["effect"],
+        style.get("series", ""),
+        style["font"],
+        style["material"],
+        style["collection"],
+        bool(style["glow"]),
+        bool(style["orbit"]),
+        bool(style["sheen"]),
+        t,
+    )
+    return all(part in tags for part in terms)
 
 
 class PresetTile(QStyledItemDelegate):

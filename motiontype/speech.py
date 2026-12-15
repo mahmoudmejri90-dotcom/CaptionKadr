@@ -428,7 +428,7 @@ class SyncDialog(QDialog):
         if self.phase == "prepare":
             self.phase = "speech"
             script = Path(__file__).with_name("listen.py")
-            self.process(engine(), ["-B", "-E", "-P", "-X", "utf8", str(script)])
+            self.process(engine(), ["-B", "-I", "-X", "utf8", str(script)])
             payload = {
                 "model": str(self.model),
                 "audio": str(self.wav),

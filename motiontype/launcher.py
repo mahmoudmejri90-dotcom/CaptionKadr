@@ -1,6 +1,8 @@
 """A project chooser that runs before the editor or media players are constructed."""
 
+from dataclasses import replace
 from datetime import datetime
+from itertools import count
 from pathlib import Path
 
 from PySide6.QtCore import QSize, Qt, QTimer
@@ -20,14 +22,14 @@ from PySide6.QtWidgets import (
 
 from . import APP_NAME, __version__
 from .brand import logo, ramp
-from .cues import stamp
+from .cues import Cue, stamp
 from .i18n import Locale
 from .icons import mark
 from .library import Choice, documents, project_paths, valid_name
-from .project import EXT, RATES, load_json
+from .project import EXT, RATES, Project, atomic, load_json, packed
 from .render import Renderer
 from .sequence import length
-from .styles import SIZES
+from .styles import ROOT, SIZES, load
 from .widgets import button, combo, label, panel, row
 
 
@@ -46,6 +48,46 @@ def show_path(widget, path, limit):
     widget.setText(widget.fontMetrics().elidedText(text, Qt.ElideMiddle, limit))
     widget.setToolTip(text)
     widget.setLayoutDirection(Qt.LeftToRight)
+
+
+def example_project(t):
+    """Use the editor's language order and only load the three featured looks."""
+    lines = list(load_json(ROOT / "samples.json").values())[t.index]
+    files = ("05-box", "282-royal-stamp", "324-jump-cut")
+    cues = tuple(
+        Cue(
+            i * 3000, (i + 1) * 3000, text,
+            look=load(ROOT / "presets" / f"{name}.json"),
+        )
+        for i, (text, name) in enumerate(zip(lines, files, strict=True))
+    )
+    return Project(
+        cues, cues[0].look.copy(), title=t("Examples"), frame=45, local=True
+    )
+
+
+def shortcuts(t):
+    card, layout = panel("projectPreview", 22)
+    layout.addStretch()
+    layout.addWidget(label(t("Shortcuts"), "section"))
+    layout.addSpacing(4)
+    for name, key, icon in (
+        ("Play", "Ctrl+Enter", "play"),
+        ("Presets", "Ctrl+P", "tiles"),
+        ("Captions only", "Ctrl+Alt+E", "caption"),
+        ("Export", "Ctrl+E", "export"),
+    ):
+        glyph = label("")
+        glyph.setPixmap(mark(icon, "#78edca").pixmap(20, 20))
+        caption = label(t(name))
+        caption.setWordWrap(True)
+        keycap = label(key, "lane_cue")
+        keycap.setLayoutDirection(Qt.LeftToRight)
+        keycap.setAlignment(Qt.AlignCenter)
+        keycap.setFixedSize(98, 25)
+        layout.addLayout(row(glyph, caption, None, keycap))
+    layout.addStretch()
+    return card
 
 
 class NewProject(QDialog):
@@ -168,6 +210,8 @@ def cover(state):
             cue = next((c for c in state.cues if c.text.strip()), None)
         s = (cue.look or state.style) if cue else None
         ink = QColor(s["active"] if s else "#4adbc3")
+        if s and s["effect"] == "box" and s["background_opacity"]:
+            ink = QColor(s["background"])
         p.fillRect(
             pix.rect(),
             ramp(0, 0, 640, 360, ink.darker(480).name(), "#11192d", "#231f40"),
@@ -178,8 +222,6 @@ def cover(state):
         for y in range(0, 360, 32):
             p.drawLine(0, y, 640, y)
         if cue:
-            from dataclasses import replace
-
             from .gallery import compact
 
             adjusted = compact(s, 0.46)
@@ -258,6 +300,7 @@ class Launcher(QDialog):
         self.library = library
         self.previous = previous
         self.choice = None
+        self.example = None
         self.t = t = Locale(library.language)
         self.setLayoutDirection(t.direction)
         self.setLocale(t.locale)
@@ -294,7 +337,8 @@ class Launcher(QDialog):
         self.add_btn = action(t("Add folder"), self.add_folder, "quiet", "folder")
         heading = label(t("Project library"), "projectHeading")
         heading.setWordWrap(True)
-        left.addLayout(row(heading, self.count, None))
+        heading.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Preferred)
+        left.addLayout(row(heading, self.count))
         self.search = QLineEdit()
         self.search.setPlaceholderText(t("Search") + "…")
         self.search.setAccessibleName(t("Search"))
@@ -316,6 +360,8 @@ class Launcher(QDialog):
         self.empty.setAlignment(Qt.AlignCenter)
         self.empty.setWordWrap(True)
         left.addWidget(self.empty, 1)
+        self.shortcuts = shortcuts(t)
+        left.addWidget(self.shortcuts, 1)
         self.hint = label("", "projectError")
         self.hint.setWordWrap(True)
         left.addWidget(self.hint)
@@ -342,7 +388,10 @@ class Launcher(QDialog):
         details.addStretch()
         self.open_btn = action(t("Continue"), self.choose, "browse", "play")
         self.open_btn.setMinimumHeight(31)
-        details.addWidget(self.open_btn)
+        self.example_btn = action(t("Examples"), self.try_example, "", "film")
+        self.example_btn.setMinimumHeight(31)
+        self.example_btn.setToolTip(t("Editable text") + "   ·   " + t("Save a copy"))
+        details.addLayout(row(self.example_btn, self.open_btn))
         self.pending = QTimer(self)
         self.pending.setSingleShot(True)
         self.pending.setInterval(65)
@@ -361,6 +410,8 @@ class Launcher(QDialog):
         self.files = documents(library)
         if previous:
             self.files[previous.path] = previous.state.title
+        if not self.files:
+            self.example_btn.setObjectName("browse")
         self.populate()
         self.projects.setFocus() if self.projects.count() else self.new_btn.setFocus()
 
@@ -423,6 +474,10 @@ class Launcher(QDialog):
     def prepare(self):
         self.pending.stop()
         self.hint.hide()
+        first = not self.projects.count()
+        self.shortcuts.setVisible(first)
+        self.empty.setVisible(not first and not self.current())
+        self.open_btn.setVisible(not first)
         self.open_btn.setEnabled(False)
         if not self.current():
             self.preview()
@@ -436,7 +491,6 @@ class Launcher(QDialog):
 
     def preview(self):
         path = self.current()
-        self.empty.setVisible(not path)
         t = self.t
         self.meta.clear()
         self.stats.clear()
@@ -444,6 +498,24 @@ class Launcher(QDialog):
         self.tag.setText(t("Project"))
         self.open_btn.setEnabled(False)
         self.open_btn.setText(t("Open project"))
+        if not self.projects.count():
+            try:
+                if self.example is None:
+                    self.example = example_project(t)
+                self.art.setPixmap(cover(self.example))
+            except (OSError, ValueError, IndexError, TypeError):
+                self.art.setPixmap(cover(None))
+                self.title.setText(t("Unavailable"))
+                self.example_btn.setEnabled(False)
+                return
+            self.tag.setText(t("Examples"))
+            self.title.setText(t("Editable text"))
+            self.show_format(self.example)
+            n = len(self.example.cues)
+            self.stats.setText(f"{t('Captions')}  {n}     ·     {t('Presets')}  {n}")
+            self.location.setText(t("Autosave") + "   ·   " + t("Local only"))
+            self.open_btn.setEnabled(True)
+            return
         if path is None:
             self.art.setPixmap(cover(None))
             self.title.setText(APP_NAME)
@@ -476,14 +548,17 @@ class Launcher(QDialog):
             self.title.fontMetrics().elidedText(name, Qt.ElideMiddle, 306)
         )
         self.title.setToolTip(name)
-        duration = max(state.cues[-1].end, length(state.clips))
-        self.meta.setText(
-            f"{list(SIZES)[state.ratio].split()[0]}    ·    {state.fps} fps    ·    {stamp(duration)[:8]}"
-        )
+        self.show_format(state)
         self.stats.setText(
             f"{t('Captions')}  {sum(bool(c.text.strip()) for c in state.cues)}     ·     {t('Clips')}  {len(state.clips)}"
         )
         self.open_btn.setEnabled(True)
+
+    def show_format(self, state):
+        duration = max(state.cues[-1].end, length(state.clips))
+        self.meta.setText(
+            f"{list(SIZES)[state.ratio].split()[0]}    ·    {state.fps} fps    ·    {stamp(duration)[:8]}"
+        )
 
     def keyPressEvent(self, event):
         if event.key() in (Qt.Key_Return, Qt.Key_Enter) and self.projects.hasFocus():
@@ -525,6 +600,29 @@ class Launcher(QDialog):
         if dialog.exec() == QDialog.Accepted:
             self.finish(dialog.choice)
         dialog.deleteLater()
+
+    def try_example(self):
+        """Create a private, editable copy only after an explicit click."""
+        try:
+            demo = self.example or example_project(self.t)
+            for i in count(1):
+                name = f"{demo.title} {i:02}"
+                folder = self.library.drafts / name
+                try:
+                    folder.mkdir()
+                    break
+                except FileExistsError:
+                    continue
+            path = folder / (name + EXT)
+            try:
+                atomic(path, packed(replace(demo, title=name).encode()))
+            except OSError:
+                folder.rmdir()
+                raise
+            self.finish(Choice.open(path))
+        except (OSError, ValueError, IndexError, TypeError) as exc:
+            self.hint.setText(self.t("Unavailable") + "   ·   " + str(exc))
+            self.hint.show()
 
     def add_folder(self):
         folder = QFileDialog.getExistingDirectory(

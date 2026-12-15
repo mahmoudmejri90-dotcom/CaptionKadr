@@ -4,7 +4,7 @@ from bisect import bisect_right
 from math import ceil, log10
 
 from PySide6.QtCore import QPointF, QRectF, Qt
-from PySide6.QtGui import QColor, QPainter, QPen, QPolygonF
+from PySide6.QtGui import QBrush, QColor, QPainter, QPen, QPolygonF
 
 from .brand import ramp
 from .cues import stamp
@@ -16,7 +16,12 @@ from .timeline import pretty_font
 def draw_lanes(t, p):
     p.setRenderHint(QPainter.Antialiasing)
     w = t.width() - 9
-    x = t.x
+    rate = t.rate
+
+    def x(ms):
+        return 9 + (ms - t.offset) / rate
+
+    brushes = {}
     end = t.offset + t.span
     cues, clips = t.cues, t.clips
     picked, ids = t.pending_set if t.pending_set is not None else (t.picked, t.clip_ids)
@@ -71,12 +76,21 @@ def draw_lanes(t, p):
         wide = right - left
         r = QRectF(left, y + 1, max(1, wide - 2), h - 2)
         hot = t.hover is not None and t.hover[:3] == (lane, i, j)
+        key = lane, shade
+        if key not in brushes:
+            brushes[key] = QBrush(ramp(0, y, 0, y + h, *shade))
+        brush = brushes[key]
+        if wide <= 1 and not (selected or hot):
+            # A subpixel cue has no legible corners or text. Keep the same
+            # one-pixel minimum, translucent edges and vertical gradient.
+            p.fillRect(r, brush)
+            return
         active = a <= t.ms < b
         if selected or hot:
             p.setPen(QPen(QColor("#ffffff" if hot else mark), 1.25))
         else:
             p.setPen(Qt.NoPen)
-        p.setBrush(ramp(0, y, 0, y + h, *shade))
+        p.setBrush(brush)
         p.drawRoundedRect(r, min(5, wide / 4), min(5, wide / 4))
         if wide < 6:
             return

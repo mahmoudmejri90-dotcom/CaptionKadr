@@ -16,6 +16,14 @@ from .timeline import LOOK
 from .widgets import button, combo, label, row
 
 
+def favorite_tip(t):
+    return {
+        "en": "Right-click a preset to add or remove it from favorites",
+        "fr": "Clic droit sur un style pour l’ajouter aux favoris ou l’en retirer",
+        "ar": "انقر بزر الفأرة الأيمن على نمط لإضافته إلى المفضّلة أو إزالته منها",
+    }.get(t.code, t("Presets") + "   Ctrl+P   ·   ☆ " + t("Favorites"))
+
+
 class StyleList(QListWidget):
     def mimeData(self, items):
         data = QMimeData()
@@ -60,7 +68,8 @@ class Browser(QWidget):
         self.query = QLineEdit()
         self.query.setClearButtonEnabled(True)
         self.query.setPlaceholderText(t("Search") + "  ·  3D, Glow…")
-        self.star = button("☆", self.stars, "star", t("Favorites"))
+        tip = favorite_tip(t)
+        self.star = button("☆", self.stars, "star", t("Favorites") + "\n" + tip)
         self.star.setCheckable(True)
         body.addLayout(row(self.query, self.star))
         self.group = combo([])
@@ -70,6 +79,10 @@ class Browser(QWidget):
         self.fresh = button("✦ " + t("New"), self.new, "browse")
         self.fresh.setCheckable(True)
         body.addLayout(row(self.group, self.fresh))
+        self.empty_favorites = label(tip, "muted")
+        self.empty_favorites.setWordWrap(True)
+        self.empty_favorites.hide()
+        body.addWidget(self.empty_favorites)
         e.effects = self.tiles = StyleList()
         self.tiles.editor = e
         self.tiles.moving = False
@@ -98,6 +111,8 @@ class Browser(QWidget):
                 + t(s["series"] if i >= 240 else s["collection"])
                 + "\n"
                 + t("Style hint")
+                + "\n☆  "
+                + tip
             )
             self.tiles.addItem(item)
         self.tiles.setMouseTracking(True)
@@ -140,6 +155,8 @@ class Browser(QWidget):
             e.finish_audition()
         group = self.group.currentData()
         self.star.setChecked(group == "Favorites")
+        self.star.setText("★" if group == "Favorites" else "☆")
+        self.empty_favorites.setVisible(group == "Favorites" and not e.favorites)
         self.fresh.setChecked(group == "New")
         n = 0
         query = self.query.text()
