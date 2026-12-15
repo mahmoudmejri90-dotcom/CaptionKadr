@@ -1,0 +1,64 @@
+{
+  "words": [
+    {
+      "text": "Every",
+      "start": 0,
+      "end": 480
+    },
+    {
+      "text": "frame",
+      "start": 480,
+      "end": 960
+    },
+    {
+      "text": "tells",
+      "start": 960,
+      "end": 1440
+    },
+    {
+      "text": "a",
+      "start": 1440,
+      "end": 1920
+    },
+    {
+      "text": "story",
+      "start": 1920,
+      "end": 2400
+    },
+    {
+      "text": "Light",
+      "start": 3000,
+      "end": 3600
+    },
+    {
+      "text": "shapes",
+      "start": 3600,
+      "end": 4200
+    },
+    {
+      "text": "the",
+      "start": 4200,
+      "end": 4800
+    },
+    {
+      "text": "scene",
+      "start": 4800,
+      "end": 5400
+    },
+    {
+      "text": "What",
+      "start": 6000,
+      "end": 6800
+    },
+    {
+      "text": "happens",
+      "start": 6800,
+      "end": 7600
+    },
+    {
+      "text": "next?",
+      "start": 7600,
+      "end": 8400
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "words": [
+    {
+      "text": "Chaque",
+      "start": 0,
+      "end": 480
+    },
+    {
+      "text": "image",
+      "start": 480,
+      "end": 960
+    },
+    {
+      "text": "raconte",
+      "start": 960,
+      "end": 1440
+    },
+    {
+      "text": "une",
+      "start": 1440,
+      "end": 1920
+    },
+    {
+      "text": "histoire",
+      "start": 1920,
+      "end": 2400
+    },
+    {
+      "text": "La",
+      "start": 3000,
+      "end": 3480
+    },
+    {
+      "text": "lumière",
+      "start": 3480,
+      "end": 3960
+    },
+    {
+      "text": "façonne",
+      "start": 3960,
+      "end": 4440
+    },
+    {
+      "text": "la",
+      "start": 4440,
+      "end": 4920
+    },
+    {
+      "text": "scène",
+      "start": 4920,
+      "end": 5400
+    },
+    {
+      "text": "Et",
+      "start": 6000,
+      "end": 6400
+    },
+    {
+      "text": "après,",
+      "start": 6400,
+      "end": 6800
+    },
+    {
+      "text": "que",
+      "start": 6800,
+      "end": 7200
+    },
+    {
+      "text": "se",
+      "start": 7200,
+      "end": 7600
+    },
+    {
+      "text": "passe-t-il",
+      "start": 7600,
+      "end": 8000
+    },
+    {
+      "text": "?",
+      "start": 8000,
+      "end": 8400
+    }
+  ]
+}

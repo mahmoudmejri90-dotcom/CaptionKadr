@@ -1,0 +1,11 @@
+1
+00:00:00,000 --> 00:00:03,000
+Every frame tells a story
+
+2
+00:00:03,000 --> 00:00:06,000
+Light shapes the scene
+
+3
+00:00:06,000 --> 00:00:09,000
+What happens next?

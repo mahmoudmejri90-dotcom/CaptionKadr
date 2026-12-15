@@ -1,0 +1,13 @@
+{
+  "name": "Lagoon",
+  "effect": "kinetic",
+  "color": "#f6f4ef",
+  "active": "#81eddf",
+  "emphasis": "حكاية story voix begin?",
+  "travel_x": -38,
+  "travel_y": 24,
+  "stagger": 72,
+  "ease": "Ease In Out",
+  "size": 96,
+  "y": 50
+}
