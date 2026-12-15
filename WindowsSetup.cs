@@ -142,6 +142,26 @@ class Installer {
         Run(home,@"app\installed.py --verify-runtime " + mode);
     }
 
+    void Activate(string home) {
+        // Windows can retain a file handle briefly after the final process exits.
+        // Retry the rename only. Never replace a directory that already exists.
+        Report(98,"Finishing installation");
+        for (int attempt = 0; ; attempt++) {
+            Check();
+            try {
+                Directory.Move(home,target);
+                return;
+            } catch (Exception ex) {
+                int code = ex.HResult & 0xffff;
+                if (!(ex is IOException || ex is UnauthorizedAccessException) ||
+                    (code != 5 && code != 32 && code != 33) ||
+                    attempt >= 20 || Directory.Exists(target) || !Directory.Exists(home)) throw;
+                if (attempt == 2) Report(98, "Waiting for Windows to release the installation folder");
+                Thread.Sleep(Math.Min(1000, 150*(attempt+1)));
+            }
+        }
+    }
+
     public void Install() {
         ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12;
         Directory.CreateDirectory(root);
@@ -193,7 +213,7 @@ class Installer {
                 Run(home, "-m pip --isolated --disable-pip-version-check check");
                 Verify(home);
                 Check();
-                Directory.Move(home,target);
+                Activate(home);
                 foreach (var row in rows) {
                     string name = Path.GetFileName(new Uri(row[2]).LocalPath);
                     try { File.Delete(Path.Combine(cache,row[1].Substring(0,12)+"-"+name)); }
